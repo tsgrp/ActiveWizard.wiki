@@ -8,3 +8,4 @@ TODO - revamp this (these are just quick notes)
 1. Documentum Only - Set lifecycle run actions as setting to "superuser".  Note, if this setting is changed, the docbase must be restarted prior to using Active Wizard.
 1. Install applications: hpi, OpenContent, WizardAdmin, OA (Optional)
 1. Add users to Groups
+1. Documentum Only - Add an index to the `chronicle_id` field in the `dm_audittrail` table.  Without doing this, the View Audit History action can be very slow depending on the size of the audit trail table.
