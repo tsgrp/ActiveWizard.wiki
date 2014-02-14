@@ -10,3 +10,4 @@ TODO - revamp this (these are just quick notes)
 1. Install applications: hpi, OpenContent, WizardAdmin, OA (Optional)
 1. Add users to Groups
 1. Documentum Only - Add an index to the `chronicle_id` field in the `dm_audittrail` table.  Without doing this, the View Audit History action can be very slow depending on the size of the audit trail table.
+  * DQL to add this index: `EXECUTE make_index WITH type_name='dm_audittrail', attribute='chronicle_id'`
