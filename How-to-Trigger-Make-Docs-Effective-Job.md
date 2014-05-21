@@ -1,0 +1,21 @@
+In the TSG controlled documents solution, documents are Approved by the active wizard workflow.  After the document is Approved, the typical use case goes like this:
+
+1. While the document is Approved, a user (out of the box, needs to be a wizard_administrator) can set the document's Effective Date.  This date is sometime in the future to allow for a training window on the new document.
+1. Every night a job runs to look for documents that need to be made effective.  If a document is found, the job promotes the x.0 Approved document to x.0 Effective.  Version x-1 is moved to the Superseded lifecycle state.
+
+While the above process works well for client environments, it can be cumbersome for Development and demos.  Use the steps below to streamline the process.  
+
+## Generic
+No matter what the backend repository is, to get this to work, you must set the Effective Date to today's date.
+
+## Alfresco
+1. Connect to Alfresco via a JMX console such as jConsole.exe
+  - see [this page](http://docs.alfresco.com/4.2/tasks/jmx-access.html) in the Alfresco wiki for information on how to connect 
+  - Basics:
+    - connect to a remote JVM (note - I seem to remember some folks saying that on Linux, it's a local vm)
+    - URL: `service:jmx:rmi:///jndi/rmi://localhost:50500/alfresco/jmxrmi`
+    - Username: `controlRole`
+    - Password: `change_asap`
+1. Under the MBeans tab, navigate to: `Alfresco / Schedule / triggerGroup / MonitoredCronTrigger / triggerMakeDocsEffective / Operations / executeNow`
+1. Click the `executeNow` button at the top of the screen
+1. Watch the alfresco.log.  You should see the output of the makeDocsEffective job.
