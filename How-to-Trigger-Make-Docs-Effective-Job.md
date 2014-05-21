@@ -19,3 +19,9 @@ No matter what the backend repository is, to get this to work, you must set the 
 1. Under the MBeans tab, navigate to: `Alfresco / Schedule / triggerGroup / MonitoredCronTrigger / triggerMakeDocsEffective / Operations / executeNow`
 1. Click the `executeNow` button at the top of the screen
 1. Watch the alfresco.log.  You should see the output of the makeDocsEffective job.
+
+## Documentum
+1. Login to DA as an admin user.
+1. Navigate to `Administration / Job Management / Jobs`
+1. Locate the `tsg_promote_effective` job.  Right click it and select 'run'.
+1. Watch the JMS log.  You should see output of the make docs effective method.
