@@ -21,8 +21,12 @@ The open source offering of the Active Wizard product is a combination of multip
 Note that the Active Wizard Document Compliance solution is not offered as a part of the Active Wizard's open source offering. [Contact us](http://www.tsgrp.com/about/contact.jsp) for more details.
 
 ## Alfresco ##
+
+Alfresco Prerequisites:
+- Alfresco One 4.2.1+ (previous versions can be supported but may require a customized build process)
+- Alfresco administrator user credentials
+
 Alfresco steps:
-- Install Alfresco One 4.2.1+ (previous versions can be supported but may require a customized build process)
 - Ensure Alfresco Tomcat is shut down.
 - Retrieve Wizard-compatible OpenContent AMP (TODO: link to be provided in future on Open Source offerings page)
 - Follow OpenContent AMP installation instructions (TODO: add OpenContent Wizard AMP to the Wizard Downloads in the Open Source downloads section)
