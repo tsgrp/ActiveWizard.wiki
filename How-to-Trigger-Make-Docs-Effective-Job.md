@@ -16,6 +16,7 @@ No matter what the backend repository is, to get this to work, you must set the 
     - URL: `service:jmx:rmi:///jndi/rmi://localhost:50500/alfresco/jmxrmi`
     - Username: `controlRole`
     - Password: `change_asap` (or whatever you changed it to)
+  - Click 'unsecure' if prompted
 1. Under the MBeans tab, navigate to: `Alfresco / Schedule / triggerGroup / MonitoredCronTrigger / triggerMakeDocsEffective / Operations / executeNow`
 1. Click the `executeNow` button at the top of the screen
 1. Watch the alfresco.log.  You should see the output of the makeDocsEffective job.
