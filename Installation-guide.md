@@ -31,7 +31,7 @@ Alfresco steps:
 - Retrieve Wizard-compatible OpenContent AMP (TODO: link to be provided in future on Open Source offerings page)
 - Follow OpenContent AMP installation instructions (TODO: add OpenContent Wizard AMP to the Wizard Downloads in the Open Source downloads section)
 - Start Alfresco, verify that the Alfresco Explorer web application can be logged into
-- Run the wizardSetup webscript. This script will create necessary folders and groups for the Wizard. Steps:
+- Run the wizardSetup webscript. This script will create necessary folders and groups for the Wizard. Note - the AW Getting Started.ACP should handle this for OS downloads.  Steps:
   - Ensure Alfresco is running and that the OpenContent AMP has been installed (TODO: add link to steps describing how to install OC AMP
   - Navigate to `http://${alf-tomcat-server}:${alf-tomcat-port}/alfresco/service/wizard/awSetup` in a browser
   - Supply superuser credentials when asked for login information.
@@ -43,7 +43,7 @@ Alfresco steps:
   - wizard_doc_editors
     - (TODO describe the role of doc editors)
 - Verify/set the permissions of the Wizard folders (TODO add the permissions here)
-- Install the scripts.acp into the /Wizard folder.  This will create /Wizard/scripts/makeDocsEffective.js
+- Install the scripts.acp into the /Wizard folder.  This will create /Wizard/scripts/makeDocsEffective.js.  Note - the AW Getting Started.ACP should handle this for OS downloads.
 - Upload PSA via Page Set Archiver (TODO add steps)
 - Activate PSA via Wizard Admin (TODO add steps)
 - Deploy the Active Wizard Admin web application
