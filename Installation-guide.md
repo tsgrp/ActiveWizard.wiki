@@ -43,7 +43,7 @@ Alfresco steps:
   - wizard_doc_editors
     - (TODO describe the role of doc editors)
 - Verify/set the permissions of the Wizard folders (TODO add the permissions here)
-- Install the scripts.acp into the /Wizard folder.  This will create /Wizard/scripts/makeDocsEffective.js.  Note - the AW Getting Started.ACP should handle this for OS downloads.
+- Install the AWScripts.acp into the /Wizard folder.  This will create /Wizard/scripts/makeDocsEffective.js.  Note - the AW Getting Started.ACP should handle this for OS downloads.
 - Upload PSA via Page Set Archiver (TODO add steps)
 - Activate PSA via Wizard Admin (TODO add steps)
 - Deploy the Active Wizard Admin web application
