@@ -27,11 +27,10 @@ Alfresco Prerequisites:
 
 Alfresco steps:
 - Ensure Alfresco Tomcat is shut down.
-- Retrieve Wizard-compatible OpenContent AMP (TODO: link to be provided in future on Open Source offerings page)
-- Follow OpenContent AMP installation instructions (TODO: add OpenContent Wizard AMP to the Wizard Downloads in the Open Source downloads section)
+- Retrieve Wizard-compatible OpenContent AMP (TODO: link to be provided in future on Open Source offerings page) or build AMP using the wizardAlfresco TSG product. For more information on building OpenContent see [here](https://github.com/tsgrp/OpenContent/wiki/Building-OpenContent-as-an-Alfresco-Subsystem).
+- Follow OpenContent AMP installation instructions (TODO: add OpenContent Wizard AMP to the Wizard Downloads in the Open Source downloads section). For more information on installing OpenContent see [here](https://github.com/tsgrp/OpenContent/wiki/Installation-guide).
 - Start Alfresco, verify that the Alfresco Explorer web application can be logged into
 - Run the wizardSetup webscript. This script will create necessary folders and groups for the Wizard. Note - the AW Getting Started.ACP should handle this for OS downloads.  Steps:
-  - Ensure Alfresco is running and that the OpenContent AMP has been installed (TODO: add link to steps describing how to install OC AMP
   - Navigate to `http://${alf-tomcat-server}:${alf-tomcat-port}/alfresco/service/wizard/awSetup` in a browser
   - Supply superuser credentials when asked for login information.
 - Verify that the following groups have been created:
