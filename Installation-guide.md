@@ -40,7 +40,41 @@ Alfresco steps:
     - Can create forms, start review and approval workflows, complete workflow tasks, delegate workflow tasks, view workflow status, and view audit trails.
   - wizard_doc_editors
     - (TODO describe the role of doc editors)
-- Verify/set the permissions of the Wizard folders (TODO add the permissions here)
+- Verify/set the permissions of the Wizard folders: 
+   * admin
+     * (do not inherit permissions)
+     * (wizard_administrators) - coordinator
+     * (wizard_contributors) - consumer
+   * autonumber
+     * (do not inherit permissions)
+     * (wizard_administrators) - collaborator
+     * (wizard_contributors) - editor
+   * production
+     * (do not inherit permissions)
+     * (wizard_administrators) - coordinator
+     * (wizard_contributors) - consumer
+   * query
+     * (do not inherit permissions)
+     * (wizard_administrators) - coordinator
+     * (wizard_contributors) - consumer
+   * scripts
+     * (do not inherit permissions)
+     * (no permissions)
+   * wizard
+     * (do not inherit permissions)
+     * (wizard_administrators) - collaborator
+     * (wizard_contributors) - collaborator
+   * workflow
+     * (do not inherit permissions)
+     * (wizard_administrators) - coordinator
+     * (wizard_contributors) - consumer
+
+   * Note: to import the scripts folder and have makeDocsEffective.js created as the content: 
+     * Go to http://${alf-tomcat-server}:${alf-tomcat-port}/alfresco 
+     * Navigate to Company Home on the left hand side 
+     * Inside Company Home/Wizard, click on 'more actions' and 'import' AWScripts.acp
+
+(TODO add the permissions here)
 - Install the AWScripts.acp into the /Wizard folder.  This will create /Wizard/scripts/makeDocsEffective.js.  Note - the AW Getting Started.ACP should handle this for OS downloads.
 - Upload PSA via Page Set Archiver (TODO add steps)
 - Activate PSA via Wizard Admin (TODO add steps)
