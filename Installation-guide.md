@@ -74,10 +74,40 @@ Alfresco steps:
      * Navigate to Company Home on the left hand side 
      * Inside Company Home/Wizard, click on 'more actions' and 'import' AWScripts.acp
 
-(TODO add the permissions here)
-- Install the AWScripts.acp into the /Wizard folder.  This will create /Wizard/scripts/makeDocsEffective.js.  Note - the AW Getting Started.ACP should handle this for OS downloads.
-- Upload PSA via Page Set Archiver (TODO add steps)
-- Activate PSA via Wizard Admin (TODO add steps)
+- Upload PSA via Page Set Archiver
+  * Go to ${HPI home}/HPI\setup-aw\page-set-archiver\dist and extract page-set-archirver-5.0.zip in a local folder (not inside HPI).
+  * Open psa.properties and modify/make sure oc.rest.root=http://localhost:8080/alfresco/OpenContent
+  * Open a command prompt from this folder
+  * run **psa.bat**
+    1. When prompted for a repository name, hit enter. This option is not needed for Alfresco repositories	
+    2. When prompted for a user id, enter the user name of an Alfresco user has been added to the wizard_administrators group
+    3. When prompted for a password, enter the password for the user	
+    4. When prompted for what to do, type upload
+    5. When prompted for a Page Set Archive file, type Simple CR.psa
+    6. When prompted for confirmation, type y	
+    7. When prompted to upload workflow rules, type y	
+    8. Verify that an “UPLOAD COMPLETE” message is displayed
+  * After Upload you should have the following:
+    * a Simple CR folder in  Wizard/admin with 8 files inside
+    * a file in  Wizard/query
+    * 4 files in  Wizard/workflow
+
+- Activate PSA via Wizard Admin 
+ * Check out the Active Wizard trunk at http://svn.tsgrp.com/repos/ActiveWizard/src
+ * make a setenv-[computer_name].bat and a build-comp-[computer_name].properties
+ * Open a command prompt where the setenv file is located, then run **setenv-[computer_name].bat**
+ * Run **ant buildAll**
+ * Run **ant deploy** (a Wizard folder will be created in your Alfresco tomcat /webapps)
+ * From a web browser navigate to http://${alf-tomcat-server}:${alf-tomcat-port}/Wizard
+ * Log in as of an Alfresco user (has to have been added to the wizard_administrators group)
+ * Click **Manage Form Template**
+ * Select Simple CR and click **continue**
+ * Click the **publish** button
+ * Enter a comment and click the **publish** button
+ * When publish is complete, click the **manage versions** button
+ * Select the 1.0 version that was just published and click the **make active** button
+ * Click the **Logout** link the upper right corner of the screen
+
 - Deploy the Active Wizard Admin web application
   - Two recommended deployment options: 
     - For ease and speed of deployment, deploy to the Alfresco Tomcat. If you choose this option, shut down the Alfresco Tomcat server before deployment.
