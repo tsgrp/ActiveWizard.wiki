@@ -92,21 +92,7 @@ Alfresco steps:
     * a file in  Wizard/query
     * 4 files in  Wizard/workflow
 
-- Activate PSA via Wizard Admin 
- * Check out the Active Wizard trunk at http://svn.tsgrp.com/repos/ActiveWizard/src
- * make a setenv-[computer_name].bat and a build-comp-[computer_name].properties
- * Open a command prompt where the setenv file is located, then run **setenv-[computer_name].bat**
- * Run **ant buildAll**
- * Run **ant deploy** (a Wizard folder will be created in your Alfresco tomcat /webapps)
- * From a web browser navigate to http://${alf-tomcat-server}:${alf-tomcat-port}/Wizard
- * Log in as of an Alfresco user (has to have been added to the wizard_administrators group)
- * Click **Manage Form Template**
- * Select Simple CR and click **continue**
- * Click the **publish** button
- * Enter a comment and click the **publish** button
- * When publish is complete, click the **manage versions** button
- * Select the 1.0 version that was just published and click the **make active** button
- * Click the **Logout** link the upper right corner of the screen
+
 
 - Deploy the Active Wizard Admin web application
   - Two recommended deployment options: 
@@ -114,7 +100,21 @@ Alfresco steps:
     - Alternatively, for better performance and reduction of server load, deploy to an alternative Tomcat or Java web server. This is what TSG recommends for production deployments.
   - Steps to deploy:
     - Download the Active Wizard Admin for Alfresco (TODO include in OS download AW bundle)
-    - Alternatively, build the Active Wizard Admin (TODO include build guide link) 
+    - Alternatively, build the Active Wizard Admin 
+       * Check out the AW trunk
+       * make a setenv-[computer_name].bat and a build-comp-[computer_name].properties
+       * Open a command prompt where the setenv file is located, then run **setenv-[computer_name].bat**
+       * Run **ant buildAll**
+       * Run **ant deploy** (a Wizard folder will be created in your Alfresco tomcat /webapps)
+       * From a web browser navigate to http://${alf-tomcat-server}:${alf-tomcat-port}/Wizard
+       * Log in as of an Alfresco user (has to have been added to the wizard_administrators group)
+       * Click **Manage Form Template**
+       * Select Simple CR and click **continue**
+       * Click the **publish** button
+       * Enter a comment and click the **publish** button
+       * When publish is complete, click the **manage versions** button
+       * Select the 1.0 version that was just published and click the **make active** button
+       * Click the **Logout** link the upper right corner of the screen
     - Drop the Wizard WAR in the Tomcat webapps folder.
     - Expand the WAR (either unzip to /Wizard)
     - If necessary, edit the AbtServer.properties file located in /Wizard/WEB-INF/classes such that the OC_REST_URL and OC_BASE_URL properties contain your local Alfresco's URL (default is http://localhost:8080/alfresco)
