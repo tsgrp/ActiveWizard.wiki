@@ -1,23 +1,23 @@
 # This guide is a work in progress. 
 
-TODO - revamp this (these are just quick notes)
-
-1. Documentum - Install Composer Projects: Active Wizard, Active Wizard Controlled Doc Solution (Optional), Active Wizard Adobe Connector (Optional)
-1. Alfresco - Install AMP and restart Alfresco.  Install the Wizard ACP.
-  * Notes - need to install AMP anymore or does OC auto deploy it?  What about editing the web.xml for the rest servlet?  Is that still needed?
-1. Documentum Only - Verify timing of tsg_promote_effective job (optional - only if using compliance solution).  Suggested - set to run once in the middle of the night.  Bump out end date (defaults to one year)
-1. Documentum Only - If possible, set Folder security.  If not, aw_doc TBO will handle it (small performance hit on every aw_doc save).  Note, if this setting is changed, the docbase must be restarted prior to using Active Wizard.
-1. Documentum Only - Set lifecycle run actions as setting to "superuser".  Note, if this setting is changed, the docbase must be restarted prior to using Active Wizard.
-1. Install applications: hpi, OpenContent, WizardAdmin, OA (Optional)
-1. Add users to Groups
-1. Documentum Only - Add an index to the `chronicle_id` field in the `dm_audittrail` table.  Without doing this, the View Audit History action can be very slow depending on the size of the audit trail table.
-  * DQL to add this index: `EXECUTE make_index WITH type_name='dm_audittrail', attribute='chronicle_id'`
-
 **AW Admin Install**
 
 The open source offering of the Active Wizard product is a combination of multiple TSG products, all of which are required for the Active Wizard to be fully functional. These products include: HPI, OpenContent, Active Wizard Admin, and OpenAnnotate (optional but recommended for PDF annotation purposes).  The installation process differs between the two supported ECM platforms, so this guide will be broken up into discrete Alfresco and Documentum sections.
 
 Note that the Active Wizard Document Compliance solution is not offered as a part of the Active Wizard's open source offering. [Contact us](http://www.tsgrp.com/about/contact.jsp) for more details.
+
+TODO - AW Admin WAR install
+
+## Documentum ##
+
+1. Install Composer Projects: Active Wizard, Active Wizard Controlled Doc Solution (Optional), Active Wizard Adobe Connector (Optional)
+1. Verify timing of tsg_promote_effective job (optional - only if using compliance solution).  Suggested - set to run once in the middle of the night.  Bump out end date (defaults to one year)
+1. If possible, set Folder security.  If not, aw_doc TBO will handle it (small performance hit on every aw_doc save).  Note, if this setting is changed, the docbase must be restarted prior to using Active Wizard.
+1. Set lifecycle run actions as setting to "superuser".  Note, if this setting is changed, the docbase must be restarted prior to using Active Wizard.
+1. Install applications: hpi, OpenContent, AW Admin, OA (Optional)
+1. Add users to Groups
+1. Add an index to the `chronicle_id` field in the `dm_audittrail` table.  Without doing this, the View Audit History action can be very slow depending on the size of the audit trail table.
+  * DQL to add this index: `EXECUTE make_index WITH type_name='dm_audittrail', attribute='chronicle_id'`
 
 ## Alfresco ##
 
@@ -100,7 +100,7 @@ Alfresco steps:
     - Alternatively, for better performance and reduction of server load, deploy to an alternative Tomcat or Java web server. This is what TSG recommends for production deployments.
   - Steps to deploy:
     - Download the Active Wizard Admin for Alfresco (TODO include in OS download AW bundle)
-    - Alternatively, build the Active Wizard Admin 
+    - Alternatively, build the Active Wizard Admin (TODO - move this to separate guide for developers)
        * Check out the AW trunk
        * make a setenv-[computer_name].bat and a build-comp-[computer_name].properties
        * Open a command prompt where the setenv file is located, then run **setenv-[computer_name].bat**
@@ -118,5 +118,3 @@ Alfresco steps:
     - Drop the Wizard WAR in the Tomcat webapps folder.
     - Expand the WAR (either unzip to /Wizard)
     - If necessary, edit the AbtServer.properties file located in /Wizard/WEB-INF/classes such that the OC_REST_URL and OC_BASE_URL properties contain your local Alfresco's URL (default is http://localhost:8080/alfresco)
-
-## Documentum ##
