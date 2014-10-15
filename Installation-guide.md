@@ -115,7 +115,7 @@ Alfresco steps:
        * Click the **publish** button
        * Enter a comment and click the **publish** button
        * When publish is complete, click the **manage versions** button
-       * Select the 1.0 version that was just published and click the **make active** button
+       * Select the 1.0 version that was just published and click the **make active** button.  Note - because of Alfresco's "eventual consistency" issue, the published version may not appear until 30-60 seconds after the publish completes.
        * Click the **Logout** link the upper right corner of the screen
     - Drop the Wizard WAR in the Tomcat webapps folder.
     - Expand the WAR (either unzip to /Wizard)
