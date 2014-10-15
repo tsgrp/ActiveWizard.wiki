@@ -57,7 +57,7 @@ Alfresco steps:
      * (do not inherit permissions)
      * (wizard_administrators) - coordinator
      * (wizard_contributors) - consumer
-   * scripts
+   * scripts (see note below - a separate ACP creates this folder)
      * (do not inherit permissions)
      * (no permissions)
    * wizard
