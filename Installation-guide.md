@@ -92,7 +92,9 @@ Alfresco steps:
     * a file in  Wizard/query
     * 4 files in  Wizard/workflow
 
-
+- Configure Form Instance Autonumbering (optional)
+  * Follow the steps above, but choose 'autonumber' as the action to perform.
+  * The PSA tool will walk you through setting up an autonumber configuration for your form.
 
 - Deploy the Active Wizard Admin web application
   - Two recommended deployment options: 
