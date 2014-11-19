@@ -5,6 +5,8 @@ Welcome to the ActiveWizard wiki!
 
 [[Build Guide]]
 
+[[Active Wizard Issue and Enhancement Management]]
+
 ## Developer Documentation
 [README before starting development] (https://github.com/tsgrp/OpenContent/wiki/TSG-Development-Practices)
 
