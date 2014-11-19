@@ -1,5 +1,7 @@
 In general, we manage Active Wizard issues in the same manner as HPI.  See the [HPI Issue and Enhancement Management](https://github.com/tsgrp/hpi/wiki/HPI-Issue-and-Enhancement-Management) page for more information on how issues are categorized and prioritized.
 
+See also for OpenContent issue management: https://github.com/tsgrp/OpenContent/wiki/OpenContent-Issue-and-Enhancement-Management
+
 ## Active Wizard Issues
 It can be difficult to know where to log Active Wizard issues since Active Wizard is now a module within HPI.  While it's not perfect, we try to stick to the following:
 
