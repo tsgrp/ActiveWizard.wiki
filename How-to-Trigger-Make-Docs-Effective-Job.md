@@ -5,6 +5,11 @@ In the TSG controlled documents solution, documents are Approved by the active w
 
 While the above process works well for client environments, it can be cumbersome for Development and demos.  Use the steps below to streamline the process.  
 
+Note that the processes described on this page also apply to other jobs:
+
+* Make Docs Obsolete (Alfresco only as of 12/2014)
+* Trigger Periodic Review (Alfresco only as of 12/2014)
+
 ## Generic
 No matter what the backend repository is, to get this to work, you must set the Effective Date to today's date.
 
