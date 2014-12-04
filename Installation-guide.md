@@ -76,8 +76,9 @@ Alfresco steps:
      * Inside Company Home/Wizard, click on 'more actions' and 'import' AWScripts.acp
 
 1. Upload PSA via Page Set Archiver
-  1. Go to ${HPI home}/HPI\setup-aw\page-set-archiver\dist and extract page-set-archirver-5.0.zip in a local folder (not inside HPI).
+  1. Go to ${HPI home}/HPI\setup-aw\page-set-archiver\dist and extract page-set-archiver-5.0.zip in a local folder (not inside HPI).
   1. Open psa.properties and modify/make sure oc.rest.root=http://localhost:8080/alfresco/OpenContent
+  1. Move the file "Simple CR.psa" from setup-aw\sample-page-sets\alfresco to your local page-set-archiver folder
   1. Open a command prompt from this folder
   1. run **psa.bat**
     1. When prompted for a repository name, hit enter. This option is not needed for Alfresco repositories	
@@ -105,7 +106,7 @@ Alfresco steps:
     1. Download the Active Wizard Admin for Alfresco (TODO include in OS download AW bundle)
        1. Drop the Wizard WAR in the Tomcat webapps folder.
        1. Expand the WAR (either unzip to /Wizard)
-    1. Alternatively, build the Active Wizard Admin (TODO - move this to separate guide for developers)
+    1. Alternatively, build the Active Wizard Admin (More info in [the build guide](https://github.com/tsgrp/ActiveWizard/wiki/Build-Guide))
        1. Check out the AW trunk
        1. make a setenv-[computer_name].bat and a build-comp-[computer_name].properties
        1. Open a command prompt where the setenv file is located, then run **setenv-[computer_name].bat**
