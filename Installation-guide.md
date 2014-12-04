@@ -109,7 +109,7 @@ Alfresco steps:
        1. Check out the AW trunk
        1. make a setenv-[computer_name].bat and a build-comp-[computer_name].properties
        1. Open a command prompt where the setenv file is located, then run **setenv-[computer_name].bat**
-       1. Run ** ant buildAll deploy -Doverlay=ALFRESCO ** (a Wizard folder will be created in your Alfresco tomcat /webapps) (For more information see [the build guide](https://github.com/tsgrp/ActiveWizard/wiki/Build-Guide))
+       1. Run **ant buildAll deploy -Doverlay=ALFRESCO** (a Wizard folder will be created in your Alfresco tomcat /webapps) (For more information see [the build guide](https://github.com/tsgrp/ActiveWizard/wiki/Build-Guide))
        1. From a web browser navigate to http://${alf-tomcat-server}:${alf-tomcat-port}/Wizard
        1. Log in as of an Alfresco user (has to have been added to the wizard_administrators group)
        1. Click **Manage Form Template**
