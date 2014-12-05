@@ -74,7 +74,7 @@ Alfresco steps:
      * Go to http://${alf-tomcat-server}:${alf-tomcat-port}/alfresco 
      * Navigate to Company Home on the left hand side 
      * Inside Company Home/Wizard, click on 'more actions' and 'import' AWScripts.acp
-     * Location of AWScripts.acp: <HPI Trunk>\setup-aw\alfresco\4.2\scripts\AWScripts.acp
+     * Location of AWScripts.acp: (HPI Trunk)\setup-aw\alfresco\4.2\scripts\AWScripts.acp
 
 1. Upload PSA via Page Set Archiver
   1. Go to ${HPI home}/HPI\setup-aw\page-set-archiver\dist and extract page-set-archiver-5.0.zip in a local folder (not inside HPI).
