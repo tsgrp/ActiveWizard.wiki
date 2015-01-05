@@ -121,4 +121,11 @@ Alfresco steps:
        1. When publish is complete, click the **manage versions** button
        1. Select the 1.0 version that was just published and click the **make active** button.  Note - because of Alfresco's "eventual consistency" issue, the published version may not appear until 30-60 seconds after the publish completes.
        1. Click the **Logout** link the upper right corner of the screen
-    1. If necessary, edit the AbtServer.properties file located in /Wizard/WEB-INF/classes such that the OC_REST_URL and OC_BASE_URL properties contain your local Alfresco's URL (default is http://localhost:8080/alfresco)
+    1. If necessary, edit the AbtServer.properties file located in /Wizard/WEB-INF/classes such that the OC_REST_URL and OC_BASE_URL properties contain your local Alfresco's URL (default is http://localhost:8080/alfresco). Below is an annotated example:
+
+```sh
+#SOAP bindings
+OC_BASE_URL=http://edge2.tsgrp.com/alfresco/cmis/OpenContent/services/
+#REST bindings
+OC_REST_URL=http://edge2.tsgrp.com/alfresco/OpenContent
+```
