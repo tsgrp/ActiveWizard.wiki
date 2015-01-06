@@ -5,6 +5,8 @@ Welcome to the ActiveWizard wiki!
 
 [[Build Guide]]
 
+[[Active Wizard Upgrade Information]]
+
 [[Active Wizard Issue and Enhancement Management]]
 
 ## Developer Documentation
