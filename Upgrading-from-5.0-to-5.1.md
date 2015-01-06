@@ -18,5 +18,18 @@ var config = {
 ```
 
 ## Republish HTML5 Form Templates
+Any form that uses HTML5 must have it's template republished.  This will allow the application to create a JSON rendition of the page set definition object.  
 
-## Resave HTML5 Form Workflow Rules
+1. Login to the AW Admin as a wizard administrator.
+1. For each form that will be used in the HTML5 Active Form:
+  - Manage the Form Template
+  - Publish a new version of the template
+  - Make the new version active
+
+## Re-save HTML5 Form Workflow Rules
+Any form that uses HTML5 and has workflow rules must have the roles re-saved. This will allow the application to create a JSON rendition of each role object.  
+
+1. Login to the AW Admin as a wizard administrator.
+1. For each form that has workflow rules and will be used in the HTML5 Active Form:
+  - Edit each role for the form
+  - No changes are necessary.  Simply save the role so that the application can create a JSON rendition of the role.
