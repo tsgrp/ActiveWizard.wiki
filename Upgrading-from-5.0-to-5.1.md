@@ -11,7 +11,7 @@ var wizardLegacyConfig = {
   ]
 };
 var config = {
-    //omitted other configs here - the important part for legacy forms is:
+    //omitted other config JSON here - the important part for legacy forms is:
     "createwizardform" : wizardLegacyConfig,
     "resumeform": wizardLegacyConfig
 };
