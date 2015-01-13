@@ -17,15 +17,6 @@ var config = {
 };
 ```
 
-## Republish HTML5 Form Templates
-Any form that uses HTML5 must have it's template republished.  This will allow the application to create a JSON rendition of the page set definition object.  
-
-1. Login to the AW Admin as a wizard administrator.
-1. For each form that will be used in the HTML5 Active Form:
-  - Manage the Form Template
-  - Publish a new version of the template
-  - Make the new version active
-
 ## Re-save HTML5 Form Workflow Rules
 Any form that uses HTML5 and has workflow rules must have the roles re-saved. This will allow the application to create a JSON rendition of each role object.  
 
@@ -35,3 +26,28 @@ Any form that uses HTML5 and has workflow rules must have the roles re-saved. Th
   - No changes are necessary.  Simply save the role so that the application can create a JSON rendition of the role.
 
 ## Alfresco Specific Steps
+
+### Archive Form Templates and Re-Create After Upgrade
+Any form that uses HTML5 must be archived before the upgrade and recreated after the upgrade.This will allow the application to apply the correct aspects and to create a JSON rendition of the page set definition object.  
+
+1. Prior to the upgrade, archive any Form Template that will be used in the HTML5 Active Form using the Page Set Archiver.  After archiving, delete the Form Template.
+1. Execute the upgrade
+1. After the upgrade, upload the archived forms to the repository using the Page Set Archiver.
+1. Login to the AW Admin as a wizard administrator.
+1. Publish each uploaded form from above:
+  - Manage the Form Template
+  - Publish a new version of the template
+  - Make the new version active
+
+
+## Documentum Specific Steps
+
+### Republish HTML5 Form Templates
+Any form that uses HTML5 must have it's template republished.  This will allow the application to create a JSON rendition of the page set definition object.  
+
+1. Login to the AW Admin as a wizard administrator.
+1. For each form that will be used in the HTML5 Active Form:
+  - Manage the Form Template
+  - Publish a new version of the template
+  - Make the new version active
+
