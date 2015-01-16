@@ -27,12 +27,12 @@ Any form that uses HTML5 and has workflow rules must have the roles re-saved. Th
 
 ## Alfresco Specific Steps
 
-### Archive Form Templates and Re-Create After Upgrade
-Any form that uses HTML5 must be archived before the upgrade and recreated after the upgrade.This will allow the application to apply the correct aspects and to create a JSON rendition of the page set definition object.  
+### Archive Form Templates with Workflow Rules and Re-Create After Upgrade
+Any form that uses HTML5 must be archived before the upgrade and recreated after the upgrade. This will allow the application to apply the correct aspects and to create JSON renditions of the page set definition object and the workflow rules.  
 
-1. Prior to the upgrade, archive any Form Template that will be used in the HTML5 Active Form using the Page Set Archiver.  After archiving, delete the Form Template.
+1. Prior to the upgrade, archive any Form Template that will be used in the HTML5 Active Form using the Page Set Archiver.  After archiving, delete the Form Template and the form template's workflow rules.
 1. Execute the upgrade
-1. After the upgrade, upload the archived forms to the repository using the Page Set Archiver.
+1. After the upgrade, upload the archived forms to the repository using the Page Set Archiver. Make sure to also upload the form's workflow rules.
 1. Login to the AW Admin as a wizard administrator.
 1. Publish each uploaded form from above:
   - Manage the Form Template
