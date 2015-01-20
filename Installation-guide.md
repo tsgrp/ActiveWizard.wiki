@@ -128,7 +128,6 @@ Alfresco steps:
        1. When publish is complete, click the **manage versions** button
        1. Select the 1.0 version that was just published and click the **make active** button.  Note - because of Alfresco's "eventual consistency" issue, the published version may not appear until 30-60 seconds after the publish completes.
        1. Click the **Logout** link the upper right corner of the screen
-    1. 
 
 ```sh
 #SOAP bindings
