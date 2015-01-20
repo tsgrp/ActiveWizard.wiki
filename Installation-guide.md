@@ -117,6 +117,8 @@ Alfresco steps:
        1. make a setenv-[computer_name].bat and a build-comp-[computer_name].properties
        1. Open a command prompt where the setenv file is located, then run **setenv-[computer_name].bat**
        1. Run **ant buildAll deploy -Doverlay=ALFRESCO** (a Wizard folder will be created in your Alfresco tomcat /webapps) (For more information see [the build guide](https://github.com/tsgrp/ActiveWizard/wiki/Build-Guide))
+       1. If necessary, edit the AbtServer.properties file located in /Wizard/WEB-INF/classes such that the OC_REST_URL and OC_BASE_URL properties contain your local Alfresco's URL (default is http://localhost:8080/alfresco). Below is an annotated example
+       1. Restart Alfresco
        1. From a web browser navigate to http://${alf-tomcat-server}:${alf-tomcat-port}/Wizard
        1. Log in as of an Alfresco user (has to have been added to the wizard_administrators group)
        1. Click **Manage Form Template**
@@ -126,7 +128,7 @@ Alfresco steps:
        1. When publish is complete, click the **manage versions** button
        1. Select the 1.0 version that was just published and click the **make active** button.  Note - because of Alfresco's "eventual consistency" issue, the published version may not appear until 30-60 seconds after the publish completes.
        1. Click the **Logout** link the upper right corner of the screen
-    1. If necessary, edit the AbtServer.properties file located in /Wizard/WEB-INF/classes such that the OC_REST_URL and OC_BASE_URL properties contain your local Alfresco's URL (default is http://localhost:8080/alfresco). Below is an annotated example:
+    1. 
 
 ```sh
 #SOAP bindings
