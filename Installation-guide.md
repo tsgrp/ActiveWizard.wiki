@@ -75,6 +75,11 @@ Alfresco steps:
      * Navigate to Company Home on the left hand side 
      * Inside Company Home/Wizard, click on 'more actions' and 'import' AWScripts.acp
      * Location of AWScripts.acp: (HPI Trunk)\setup-aw\alfresco\4.2\scripts\AWScripts.acp
+     * If you are running Alfresco 5.0+, Alfresco Explorer no longer exists
+        * Go to https://addons.alfresco.com/addons/importexport-acpzip-share and grab the share-import-export-0.1-JAR-alfresco-4.zip (will work with 5, even though it is noted for Aflresco 4)
+        * Dump the share-import-export-v0.1.jar into tomcat/shared/lib
+        * Restart Alfresco and navigate to Admin Tools --> Import in Share
+        * After importing the AWScripts.acp, the scripts folder and makeDocsEffective.js file are created
 
 1. Upload PSA via Page Set Archiver
   1. Go to ${HPI home}/HPI\setup-aw\page-set-archiver\dist and extract page-set-archiver-5.0.zip in a local folder (not inside HPI).
