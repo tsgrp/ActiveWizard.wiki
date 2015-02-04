@@ -1,5 +1,5 @@
 ## Use HTML5 or Flex?
-When running Active Wizard 5.1, the Adobe Flex version of Active Form is still available for use for most supported ECM repositories.  Alfresco 5 is the lone exception since our SOAP services are no longer supported in Alfresco 5.  
+When running Active Wizard 5.1, the Adobe Flex version of Active Form is still available for use for most supported ECM repositories.  Alfresco 5 is the lone exception where Flex is no longer available since our SOAP services are no longer supported in Alfresco 5.  
 
 By default, all forms in Active Wizard 5.1 use the HTML5 version of Active Form.  However, some Active Wizard features may not be available in the HTML5 version.  For a current list of the features that need to be added to HTML5 Active Form [see here](https://github.com/tsgrp/ActiveWizard/issues?q=is%3Aopen+is%3Aissue+label%3AHTML5+label%3Aenhancement).
 
