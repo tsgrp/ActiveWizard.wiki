@@ -42,5 +42,13 @@ Additionally, starting with Active Wiard 5.1, the Form Template's `instance_type
 ## Alfresco Specific Steps
 When redeploying the new OpenContent AMP, be sure to clear out the model cache from the Solr archive-SpacesStore and workspace-SpacesStore folders.
 
+If, while deleting Page Set Definitions in the admin, you run into an error saying something like:
+
+```
+java.lang.IllegalStateException: Source node class has no callback: {http://www.tsgrp.com/model/tsg/1.0}doNotAutoRender
+```
+
+This is due to Alfresco expecting that `doNotAutoRender` aspect to be on the node, but it is not.  The workaround is to delete the object(s) directly from Share.
+
 ## Documentum Specific Steps
 None
