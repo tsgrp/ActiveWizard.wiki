@@ -14,6 +14,19 @@ TODO - AW Admin WAR install
 1. Verify timing of tsg_promote_effective job (optional - only if using compliance solution).  Suggested - set to run once in the middle of the night.  Bump out end date (defaults to one year)
 1. If possible, set Folder security.  If not, aw_doc TBO will handle it (small performance hit on every aw_doc save).  Note, if this setting is changed, the docbase must be restarted prior to using Active Wizard.
 1. Set lifecycle run actions as setting to "superuser".  Note, if this setting is changed, the docbase must be restarted prior to using Active Wizard.
+1. Check to make sure the repository has the `json` and `application/json` formats.  This can be done in DA or via DQL:
+
+  ```SQL
+  select * from dm_format where name like '%json%'`
+  ```
+
+  - If the formats are not present, add them using DA or the following DQL:
+
+    ```SQL
+    create dm_format object set name='application/json' set mac_type='json' set dos_extension='json' set mime_type='application/json';
+    create dm_format object set name='json' set mac_type='json' set dos_extension='json' set mime_type='application/json';
+    ```
+
 1. Install applications: hpi, OpenContent, AW Admin, OA (Optional)
 1. Add users to Groups
 1. Add an index to the `chronicle_id` field in the `dm_audittrail` table.  Without doing this, the View Audit History action can be very slow depending on the size of the audit trail table.
