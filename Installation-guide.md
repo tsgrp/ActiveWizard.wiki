@@ -143,7 +143,7 @@ Alfresco steps:
        1. Click the **Logout** link the upper right corner of the screen
 
 ```sh
-#SOAP bindings
+#SOAP bindings (no longer used as of AW 5.1)
 OC_BASE_URL=http://edge2.tsgrp.com/alfresco/cmis/OpenContent/services/
 #REST bindings
 OC_REST_URL=http://edge2.tsgrp.com/alfresco/OpenContent
