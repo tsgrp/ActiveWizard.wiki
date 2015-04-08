@@ -94,7 +94,7 @@ Alfresco steps:
         * Restart Alfresco and navigate to Admin Tools --> Import in Share
         * After importing the AWScripts.acp, the scripts folder and makeDocsEffective.js file are created
 
-1. Upload PSA via Page Set Archiver
+1. Create Form Templates in the system using the Page Set Archiver
   1. Go to ${HPI home}/HPI\setup-aw\page-set-archiver\dist and extract page-set-archiver-5.0.zip in a local folder (not inside HPI).
   1. Open psa.properties and modify/make sure oc.rest.root=http://localhost:8080/alfresco/OpenContent
   1. Move the file "Simple CR.psa" from setup-aw\sample-page-sets\alfresco to your local page-set-archiver folder
