@@ -1,13 +1,42 @@
 # This guide is a work in progress. 
-
-**AW Admin Install**
-
 The open source offering of the Active Wizard product is a combination of multiple TSG products, all of which are required for the Active Wizard to be fully functional. These products include: HPI, OpenContent, Active Wizard Admin, and OpenAnnotate (optional but recommended for PDF annotation purposes).  The installation process differs between the two supported ECM platforms, so this guide will be broken up into discrete Alfresco and Documentum sections.
 
 Note that the Active Wizard Document Compliance solution is not offered as a part of the Active Wizard's open source offering. [Contact us](http://www.tsgrp.com/about/contact.jsp) for more details.
 
-TODO - AW Admin WAR install
+**AW Admin Install**
+If you have a WizardAdmin.war file built for your environment, simply deploy this to Tomcat's webapps folder and restart Tomcat.
 
+1. Deploy the Active Wizard Admin web application
+  1. Two recommended deployment options: 
+    - For ease and speed of deployment, deploy to the Alfresco Tomcat. If you choose this option, shut down the Alfresco Tomcat server before deployment.
+    - Alternatively, for better performance and reduction of server load, deploy to an alternative Tomcat or Java web server. This is what TSG recommends for production deployments.
+  1. Steps to deploy:
+    1. Download the Active Wizard Admin for Alfresco (TODO include in OS download AW bundle)
+       1. Drop the Wizard WAR in the Tomcat webapps folder.
+       1. Expand the WAR (either unzip to /Wizard)
+    1. Alternatively, build the Active Wizard Admin (More info in [the build guide](https://github.com/tsgrp/ActiveWizard/wiki/Build-Guide))
+       1. Check out the AW trunk
+       1. make a setenv-[computer_name].bat and a build-comp-[computer_name].properties
+       1. Open a command prompt where the setenv file is located, then run **setenv-[computer_name].bat**
+       1. Run **ant buildAll deploy -Doverlay=ALFRESCO** (a Wizard folder will be created in your Alfresco tomcat /webapps) (For more information see [the build guide](https://github.com/tsgrp/ActiveWizard/wiki/Build-Guide))
+       1. If necessary, edit the AbtServer.properties file located in /Wizard/WEB-INF/classes such that the OC_REST_URL and OC_BASE_URL properties contain your local Alfresco's URL (default is http://localhost:8080/alfresco). Below is an annotated example
+       1. Restart Alfresco
+       1. From a web browser navigate to http://${alf-tomcat-server}:${alf-tomcat-port}/Wizard
+       1. Log in as of an Alfresco user (has to have been added to the wizard_administrators group)
+       1. Click **Manage Form Template**
+       1. Select Simple CR and click **continue**
+       1. Click the **publish** button
+       1. Enter a comment and click the **publish** button
+       1. When publish is complete, click the **manage versions** button
+       1. Select the 1.0 version that was just published and click the **make active** button.  Note - because of Alfresco's "eventual consistency" issue, the published version may not appear until 30-60 seconds after the publish completes.
+       1. Click the **Logout** link the upper right corner of the screen
+
+```sh
+#SOAP bindings (no longer used as of AW 5.1)
+OC_BASE_URL=http://edge2.tsgrp.com/alfresco/cmis/OpenContent/services/
+#REST bindings
+OC_REST_URL=http://edge2.tsgrp.com/alfresco/OpenContent
+```
 ## Documentum ##
 
 1. Install Composer Projects: Active Wizard, Active Wizard Controlled Doc Solution (Optional), Active Wizard Adobe Connector (Optional)
@@ -39,21 +68,19 @@ Alfresco Prerequisites:
 - Alfresco administrator user credentials
 - Ensure Alfresco Tomcat is shut down.
 
-Alfresco steps:
-
+### AMP Installation ###
 1. Retrieve Wizard-compatible OpenContent AMP (TODO: link to be provided in future on Open Source offerings page) or build AMP using the wizardAlfresco TSG product. For more information on building OpenContent see [here](https://github.com/tsgrp/OpenContent/wiki/Building-OpenContent-as-an-Alfresco-Subsystem).
 1. Follow OpenContent AMP installation instructions (TODO: add OpenContent Wizard AMP to the Wizard Downloads in the Open Source downloads section). For more information on installing OpenContent see [here](https://github.com/tsgrp/OpenContent/wiki/Installation-guide).
 1. Start Alfresco, verify that the Alfresco Explorer web application can be logged into
+
+### Repository Setup ###
 1. Run the wizardSetup webscript. This script will create necessary folders and groups for the Wizard. Note - the AW Getting Started.ACP should handle this for OS downloads.  Steps:
   1. Navigate to `http://${alf-tomcat-server}:${alf-tomcat-port}/alfresco/service/wizard/awSetup` in a browser (NOTE: in Alfresco 5, the address is: `http://${alf-tomcat-server}:${alf-tomcat-port}/alfresco/s/wizard/awSetup`)
   1. Supply superuser credentials when asked for login information.
 1. Verify that the following groups have been created:
-  1. wizard_administrators
-    - Can cancel workflows, reassign workflow tasks, view forms, view audit trails, and view workflow status.
-  1. wizard_contributors
-    - Can create forms, start review and approval workflows, complete workflow tasks, delegate workflow tasks, view workflow status, and view audit trails.
-  1. wizard_doc_editors
-    - (TODO describe the role of doc editors)
+  * wizard_administrators
+  * wizard_contributors
+  * wizard_doc_editors
 1. Verify/set the permissions of the Wizard folders: 
    * admin
      * (do not inherit permissions)
@@ -94,8 +121,10 @@ Alfresco steps:
         * Restart Alfresco and navigate to Admin Tools --> Import in Share
         * After importing the AWScripts.acp, the scripts folder and makeDocsEffective.js file are created
 
-1. Create Form Templates in the system using the Page Set Archiver
-  1. Go to ${HPI home}/HPI\setup-aw\page-set-archiver\dist and extract page-set-archiver-5.0.zip in a local folder (not inside HPI).
+### Create Form Templates ###
+In order to create forms in HPI, one or more Form Templates must exist in the system.  You can either create form templates from scratch in the WizardAdmin application, or if you have an archive file (.psa), you can use the Page Set Archiver (PSA) tool to deploy them.  Steps if using the PSA tool:
+ 
+1. Go to ${HPI home}/HPI\setup-aw\page-set-archiver\dist and extract page-set-archiver-5.0.zip in a local folder (not inside HPI).
   1. Open psa.properties and modify/make sure oc.rest.root=http://localhost:8080/alfresco/OpenContent
   1. Move the file "Simple CR.psa" from setup-aw\sample-page-sets\alfresco to your local page-set-archiver folder
   1. Open a command prompt from this folder
@@ -112,39 +141,6 @@ Alfresco steps:
     * a Simple CR folder in  Wizard/admin with 8 files inside
     * a file in  Wizard/query
     * 4 files in  Wizard/workflow
-
 1. Configure Form Instance Autonumbering (optional)
   * Follow the steps above, but choose 'autonumber' as the action to perform.
   * The PSA tool will walk you through setting up an autonumber configuration for your form.
-
-1. Deploy the Active Wizard Admin web application
-  1. Two recommended deployment options: 
-    - For ease and speed of deployment, deploy to the Alfresco Tomcat. If you choose this option, shut down the Alfresco Tomcat server before deployment.
-    - Alternatively, for better performance and reduction of server load, deploy to an alternative Tomcat or Java web server. This is what TSG recommends for production deployments.
-  1. Steps to deploy:
-    1. Download the Active Wizard Admin for Alfresco (TODO include in OS download AW bundle)
-       1. Drop the Wizard WAR in the Tomcat webapps folder.
-       1. Expand the WAR (either unzip to /Wizard)
-    1. Alternatively, build the Active Wizard Admin (More info in [the build guide](https://github.com/tsgrp/ActiveWizard/wiki/Build-Guide))
-       1. Check out the AW trunk
-       1. make a setenv-[computer_name].bat and a build-comp-[computer_name].properties
-       1. Open a command prompt where the setenv file is located, then run **setenv-[computer_name].bat**
-       1. Run **ant buildAll deploy -Doverlay=ALFRESCO** (a Wizard folder will be created in your Alfresco tomcat /webapps) (For more information see [the build guide](https://github.com/tsgrp/ActiveWizard/wiki/Build-Guide))
-       1. If necessary, edit the AbtServer.properties file located in /Wizard/WEB-INF/classes such that the OC_REST_URL and OC_BASE_URL properties contain your local Alfresco's URL (default is http://localhost:8080/alfresco). Below is an annotated example
-       1. Restart Alfresco
-       1. From a web browser navigate to http://${alf-tomcat-server}:${alf-tomcat-port}/Wizard
-       1. Log in as of an Alfresco user (has to have been added to the wizard_administrators group)
-       1. Click **Manage Form Template**
-       1. Select Simple CR and click **continue**
-       1. Click the **publish** button
-       1. Enter a comment and click the **publish** button
-       1. When publish is complete, click the **manage versions** button
-       1. Select the 1.0 version that was just published and click the **make active** button.  Note - because of Alfresco's "eventual consistency" issue, the published version may not appear until 30-60 seconds after the publish completes.
-       1. Click the **Logout** link the upper right corner of the screen
-
-```sh
-#SOAP bindings (no longer used as of AW 5.1)
-OC_BASE_URL=http://edge2.tsgrp.com/alfresco/cmis/OpenContent/services/
-#REST bindings
-OC_REST_URL=http://edge2.tsgrp.com/alfresco/OpenContent
-```
