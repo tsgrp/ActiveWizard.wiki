@@ -83,7 +83,7 @@ Alfresco steps:
      * (wizard_administrators) - coordinator
      * (wizard_contributors) - consumer
 
-   * Note: to import the scripts folder and have makeDocsEffective.js created as the content: 
+   * Note: to import the scripts folder and create scripts contents: 
      * Go to http://${alf-tomcat-server}:${alf-tomcat-port}/alfresco 
      * Navigate to Company Home on the left hand side 
      * Inside Company Home/Wizard, click on 'more actions' and 'import' AWScripts.acp
