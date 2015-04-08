@@ -17,7 +17,7 @@ No matter what the backend repository is, to get this to work, you must set the 
 1. Connect to Alfresco via a JMX console such as jConsole.exe
   - see [this page](http://docs.alfresco.com/4.2/tasks/jmx-access.html) in the Alfresco wiki for information on how to connect 
   - Basics:
-    - connect to a remote JVM (note - I seem to remember some folks saying that on Linux, it's a local vm)
+    - connect to a remote JVM (note - I seem to remember some folks saying that on Linux, it's a local process)
     - URL: `service:jmx:rmi:///jndi/rmi://localhost:50500/alfresco/jmxrmi`
     - Username: `controlRole`
     - Password: `change_asap` (or whatever you changed it to)
