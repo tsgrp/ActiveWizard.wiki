@@ -14,4 +14,4 @@ Welcome to the ActiveWizard wiki!
 ## Developer Documentation
 [README before starting development] (https://github.com/tsgrp/OpenContent/wiki/TSG-Development-Practices)
 
-[[How to Trigger Make Docs Effective Job]]
+[[How to Trigger Jobs]]
