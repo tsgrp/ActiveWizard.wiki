@@ -46,19 +46,30 @@ OC_REST_URL=http://myserver:8080/OpenContent/rest
 ## Documentum ##
 ### Composer Projects ###
 Install the following Composer Projects in order: 
+
 1. Active Wizard
 1. Active Wizard Controlled Doc Solution (Optional)
 1. Active Wizard Adobe Connector (Optional)
 
-### Repository Updates ###
-#### Jobs ####
+### Jobs ###
 Verify the timing of tsg_promote_effective job (optional - only if using Controlled Doc Solution).  By default, Composer sets the job to run every day at the time that the DAR was deployed.  This is not likely what you want.  TSG's suggestion is to have the job run run every night during the middle of the night (ex: 2AM).  
 
 Also, by default Composer will set the Job to stop running after one year.  If not changed, this will cause issues.  The end date must be set to something, so TSG suggests setting the date to something far in the future.
 
-#### Folder Security and Lifecycle Actions ####
-If possible, set Folder security.  If not, aw_doc TBO will handle it (small performance hit on every aw_doc save).  Note, if this setting is changed, the docbase must be restarted prior to using Active Wizard.
+### Folder Security ### 
+If possible, set up the repository to use Folder Security.  This can be accomplished in DA with the following steps:
 
+1. Login to DA as an administrator (ex: dmadmin)
+1. Navigate to Administration -> Basic Configuration -> Content Servers
+1. Right click on the content server and choose properties
+1. Under 'Authorization Settings' change the 'Inherit Permission Set From' value to 'Folder'
+1. Click OK to save.
+
+Note, if this setting is changed, the docbase must be restarted prior to using Active Wizard.
+
+If `User` or `Type` security is required, the `aw_doc` TBO will handle security for Active Wizard objects.  However, there will be a small performance hit on every `aw_doc` save.  
+
+### Lifecycle Actions ###
 Set lifecycle run actions as setting to "superuser".  Note, if this setting is changed, the docbase must be restarted prior to using Active Wizard.
 
 ### Application Install ###
