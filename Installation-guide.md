@@ -56,7 +56,7 @@ Verify the timing of tsg_promote_effective job (optional - only if using Control
 
 Also, by default Composer will set the Job to stop running after one year.  If not changed, this will cause issues.  The end date must be set to something, so TSG suggests setting the date to something far in the future.
 
-### Folder Security ### 
+### Folder Security ###
 If possible, set up the repository to use Folder Security.  This can be accomplished in DA with the following steps:
 
 1. Login to DA as an administrator (ex: dmadmin)
