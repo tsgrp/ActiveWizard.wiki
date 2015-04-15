@@ -70,13 +70,32 @@ Note, if this setting is changed, the docbase must be restarted prior to using A
 If `User` or `Type` security is required, the `aw_doc` TBO will handle security for Active Wizard objects.  However, there will be a small performance hit on every `aw_doc` save.  
 
 ### Lifecycle Actions ###
-Set lifecycle run actions as setting to "superuser".  Note, if this setting is changed, the docbase must be restarted prior to using Active Wizard.
+In order for ACL application to work properly when Forms and Controlled Documents enter various lifecycle states, the repository must be set up to run these actions as a superuser.  This can be accomplished in DA with the following steps:
 
-### Application Install ###
-1. Install applications: hpi, OpenContent, AW Admin, OA (Optional)
-1. Add users to Groups
-1. Add an index to the `chronicle_id` field in the `dm_audittrail` table.  Without doing this, the View Audit History action can be very slow depending on the size of the audit trail table.
-  * DQL to add this index: `EXECUTE make_index WITH type_name='dm_audittrail', attribute='chronicle_id'`
+1. Login to DA as an administrator (ex: dmadmin)
+1. Navigate to Administration -> Basic Configuration -> Repository
+1. Right click on the repository and choose properties
+1. Under 'Authorization Settings' change the 'Run Actions As' value to 'Superuser'
+1. Click OK to save.
+
+Note, if this setting is changed, the docbase must be restarted prior to using Active Wizard.
+
+If any other setting is required for your repository, the various ACLs used by Active Wizard will likely need modifications to allow lifecycle actions to run properly.
+
+### Users and Groups ###
+Add users and / or groups to the following:
+
+1. wizard_administrators
+1. wizard_contributors
+1. wizard_doc_editors
+  * Note, as of 4/2015, all wizard_doc_editors also need to be wizard_contributors.  [See here for more information.](https://github.com/tsgrp/ActiveWizard/issues/50)
+
+### Audit Trail Indexing ###
+The View Audit History action in HPI can be very slow depending on the size of the audit table.  To speed up the action, add an index to the `chronicle_id` field in the `dm_audittrail` table:
+
+```SQL
+EXECUTE make_index WITH type_name='dm_audittrail', attribute='chronicle_id'
+```
 
 ## Alfresco ##
 
