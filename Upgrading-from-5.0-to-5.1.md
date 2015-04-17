@@ -19,6 +19,10 @@ var config = {
 };
 ```
 
+Note that the Flex module will only work if the SOAP endpoints of OC are deployed.  By default, OC only deploys the REST endpoints.  More than likely, additional project time will be needed in order to get Flex working properly.  TSG recommends upgrading to the HTML5 Active Form.  
+
+Additionally, Alfresco 5 does not support the SOAP endpoints, so clients on Alfresco 5 and above must use the HTML5 version.
+
 ### Archive Form Templates with Workflow Rules and Re-Create After Upgrade
 All forms must be archived before the upgrade and recreated after the upgrade. This will allow the application to apply the correct aspects (Alfresco) and to create JSON renditions of the page set definition object and the workflow rules.  
 
