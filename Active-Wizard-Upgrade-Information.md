@@ -7,8 +7,9 @@ Version Number | Description
 --- | ---
 3.x | Standalone Active Wizard application using original HTML Active Form interface
 4.x | Standalone Active Wizard application using the Adobe Flex Active Form interface
-5.0 | AW integrated into HPI using the Adobe Flex Active Form interface
-5.1 | AW integrated into HPI using the HTML5 Active Form interface
+5.0 / HPI 2.2 | AW integrated into HPI using the Adobe Flex Active Form interface
+5.1 / HPI 2.3 | AW integrated into HPI using the HTML5 Active Form interface
+ | Note - future releases will conform to HPI release numbering
 
 ## All Upgrades
 For all upgrades you must verify all configurations with the latest HPI and Active Wizard admin applications.  We recommend the following steps:
