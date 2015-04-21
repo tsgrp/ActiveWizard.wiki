@@ -9,7 +9,6 @@ It can be difficult to know where to log Active Wizard issues since Active Wizar
 Items related to:
 - Active Wizard Admin
 - Active Form issues - Active Form is the module that allows user to edit forms
-- TSG Compliance Solution items that do not involve HPI actions
 
 ### Items logged in HPI's Issue Tracker
 - Anything where the user is directly interacting with HPI.  For example: Active Wizard actions, Active Wizard inbox, etc.
