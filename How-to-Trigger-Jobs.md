@@ -11,7 +11,7 @@ Note that the processes described on this page also apply to other jobs:
 * Trigger Periodic Review (Alfresco only as of 12/2014)
 
 ## Generic
-No matter what the backend repository is, to get this to work, you must set the Effective Date to today's date.
+No matter what the backend repository is, to get this to work, you must set the Effective Date or Obsolete Date  to today's date.
 
 ## Alfresco
 1. Connect to Alfresco via a JMX console such as jConsole.exe
@@ -22,7 +22,9 @@ No matter what the backend repository is, to get this to work, you must set the 
     - Username: `controlRole`
     - Password: `change_asap` (or whatever you changed it to)
   - Click 'unsecure' if prompted
-1. Under the MBeans tab, navigate to: `Alfresco / Schedule / triggerGroup / MonitoredCronTrigger / triggerMakeDocsEffective / Operations / executeNow`
+1. Under the MBeans tab, navigate to: 
+  * For Effectivity: `Alfresco / Schedule / triggerGroup / MonitoredCronTrigger / triggerMakeDocsEffective / Operations / executeNow`
+  * For Obsolete: `Alfresco / Schedule / triggerGroup / MonitoredCronTrigger / triggerMakeDocsObsolete / Operations / executeNow`
 1. Click the `executeNow` button at the top of the screen
 1. Watch the alfresco.log.  You should see the output of the makeDocsEffective job.
 
