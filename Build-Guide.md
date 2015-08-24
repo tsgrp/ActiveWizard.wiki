@@ -32,7 +32,8 @@ Use the following steps to build the Active Wizard admin:
   - Important properties to override:
     - `OC_BASE_URL` and `OC_REST_URL` - these are needed if your OC WAR is not deployed to the same tomcat as AW admin.  This is likely the case if your running on Alfresco.  `OC_BASE_URL` is the root URL for SOAP services.  `OC_REST_URL` is the REST service root URL.
     - `tomcat.home` - your Tomcat home.  If you're not deploying to Tomcat, then this should be your application server root folder
-    - `webapp.home` - the location you'd like the build to place built files.  Typically, this is `${tomcat.home}/webapps/Wizard`
+    - `webapp.home` - the location on the machine where the WizardAdmin folder will be deployed.  Typically, this is `${tomcat.home}/webapps/WizardAdmin`
+      - NOTE: If you are building for a client make sure that the webapp.home is the location where the WizardAdmin folder will be located on the client's machine.
 1. Create or modify a buld-over-${overlay-name}.properties file
   - This is typically for overriding any non-build related properties
 1.  Build using Ant:
