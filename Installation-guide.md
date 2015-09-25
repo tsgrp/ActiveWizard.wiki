@@ -2,47 +2,6 @@ The open source offering of the Active Wizard product is a combination of multip
 
 The Active Wizard Document Compliance solution is not offered as a part of the Active Wizard's open source offering. [Contact us](http://www.tsgrp.com/about/contact.jsp) for more details.
 
-## AW Admin Install ##
-
-1. Deploy the Active Wizard Admin web application
-  1. Deployment options for Alfresco environments: 
-    - For ease and speed of deployment, deploy to the Alfresco Tomcat. If you choose this option, shut down the Alfresco Tomcat server before deployment.
-    - Alternatively, for better performance and reduction of server load, deploy to an alternative Tomcat or Java web server. This is what TSG recommends for production deployments.
-  1. Steps to deploy:
-    1. Download the Active Wizard Admin or obtain the WAR from TSG
-       1. Drop the Wizard WAR in the Tomcat webapps folder.
-       1. Expand the WAR (either unzip to /Wizard)
-    1. Alternatively, build the Active Wizard Admin (More info in [the build guide](https://github.com/tsgrp/ActiveWizard/wiki/Build-Guide))
-       1. Check out the AW trunk
-       1. make a setenv-[computer_name].bat and a build-comp-[computer_name].properties
-       1. Open a command prompt where the setenv file is located, then run **setenv-[computer_name].bat**
-       1. Run **ant buildAll deploy -Doverlay=ALFRESCO** (a Wizard folder will be created in your Alfresco tomcat /webapps) (For more information see [the build guide](https://github.com/tsgrp/ActiveWizard/wiki/Build-Guide))
-       1. If necessary, edit the AbtServer.properties file located in /Wizard/WEB-INF/classes such that the OC_REST_URL and OC_BASE_URL properties contain your local OC URL Below is an annotated example
-       1. Restart Tomcat
-
-**Wizard Admin Connection to OC (Alfresco Example)**
-```Properties
-#SOAP bindings (no longer used as of AW 5.1)
-OC_BASE_URL=http://myserver:8080/alfresco/cmis/OpenContent/services/
-#REST bindings
-OC_REST_URL=http://myserver:8080/alfresco/OpenContent
-```
-
-**Wizard Admin Connection to OC (Non-Alfresco Example - Deployed to same Tomcat as OC)**
-```Properties
-#SOAP bindings (no longer used as of AW 5.1)
-OC_BASE_URL=/OpenContent/services/
-#REST bindings
-OC_REST_URL=/OpenContent/rest
-```
-
-**Wizard Admin Connection to OC (Non-Alfresco Example - Deployed to Different Tomcat as OC)**
-```Properties
-#SOAP bindings (no longer used as of AW 5.1)
-OC_BASE_URL=http://myserver:8080/OpenContent/services/
-#REST bindings
-OC_REST_URL=http://myserver:8080/OpenContent/rest
-```
 ## Documentum ##
 ### Composer Projects ###
 Install the following Composer Projects in order: 
@@ -156,6 +115,48 @@ Alfresco Prerequisites:
         * Dump the share-import-export-v0.1.jar into tomcat/shared/lib
         * Restart Alfresco and navigate to Admin Tools --> Import in Share
         * After importing the AWScripts.acp, the scripts folder and makeDocsEffective.js file are created
+
+## AW Admin Install ##
+
+1. Deploy the Active Wizard Admin web application
+  1. Deployment options for Alfresco environments: 
+    - For ease and speed of deployment, deploy to the Alfresco Tomcat. If you choose this option, shut down the Alfresco Tomcat server before deployment.
+    - Alternatively, for better performance and reduction of server load, deploy to an alternative Tomcat or Java web server. This is what TSG recommends for production deployments.
+  1. Steps to deploy:
+    1. Download the Active Wizard Admin or obtain the WAR from TSG
+       1. Drop the Wizard WAR in the Tomcat webapps folder.
+       1. Expand the WAR (either unzip to /Wizard)
+    1. Alternatively, build the Active Wizard Admin (More info in [the build guide](https://github.com/tsgrp/ActiveWizard/wiki/Build-Guide))
+       1. Check out the AW trunk
+       1. make a setenv-[computer_name].bat and a build-comp-[computer_name].properties
+       1. Open a command prompt where the setenv file is located, then run **setenv-[computer_name].bat**
+       1. Run **ant buildAll deploy -Doverlay=ALFRESCO** (a Wizard folder will be created in your Alfresco tomcat /webapps) (For more information see [the build guide](https://github.com/tsgrp/ActiveWizard/wiki/Build-Guide))
+       1. If necessary, edit the AbtServer.properties file located in /Wizard/WEB-INF/classes such that the OC_REST_URL and OC_BASE_URL properties contain your local OC URL Below is an annotated example
+       1. Restart Tomcat
+
+**Wizard Admin Connection to OC (Alfresco Example)**
+```Properties
+#SOAP bindings (no longer used as of AW 5.1)
+OC_BASE_URL=http://myserver:8080/alfresco/cmis/OpenContent/services/
+#REST bindings
+OC_REST_URL=http://myserver:8080/alfresco/OpenContent
+```
+
+**Wizard Admin Connection to OC (Non-Alfresco Example - Deployed to same Tomcat as OC)**
+```Properties
+#SOAP bindings (no longer used as of AW 5.1)
+OC_BASE_URL=/OpenContent/services/
+#REST bindings
+OC_REST_URL=/OpenContent/rest
+```
+
+**Wizard Admin Connection to OC (Non-Alfresco Example - Deployed to Different Tomcat as OC)**
+```Properties
+#SOAP bindings (no longer used as of AW 5.1)
+OC_BASE_URL=http://myserver:8080/OpenContent/services/
+#REST bindings
+OC_REST_URL=http://myserver:8080/OpenContent/rest
+```
 
 ## Create Form Templates ##
 In order to create forms in HPI, one or more Form Templates must exist in the system.  You can either create form templates from scratch in the WizardAdmin application, or if you have an archive file (.psa), you can use the Page Set Archiver (PSA) tool to deploy them.  Steps if using the PSA tool:
