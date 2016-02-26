@@ -111,9 +111,9 @@ Alfresco Prerequisites:
        - Inside Company Home/Wizard, click on 'more actions' and 'import' AWScripts.acp
      * Alfresco 5.x: Ensure the `share-import-export` add-on is installed
        - Go to https://addons.alfresco.com/addons/importexport-acpzip-share and grab the share-import-export-0.1-JAR-alfresco-4.zip (will work with 5, even though it is noted for Aflresco 4)
-       - Dump the share-import-export-v0.1.jar into tomcat/shared/lib
-       - Restart Alfresco and navigate to Admin Tools --> Import in Share
-       - Import the `AWScripts.acp` to the `Company Home/Wizard` folder
+         - Dump the share-import-export-v0.1.jar into tomcat/shared/lib
+         - Restart Alfresco and navigate to Admin Tools --> Import in Share
+         - Import the `AWScripts.acp` to the `Company Home/Wizard` folder
      * Location of AWScripts.acp: (HPI Trunk)\setup-aw\alfresco\4.2 (or 5.0)\scripts\AWScripts.acp
      * After importing the AWScripts.acp, the scripts folder and makeDocsEffective.js file are created
 
