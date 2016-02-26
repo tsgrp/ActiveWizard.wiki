@@ -106,10 +106,13 @@ Alfresco Prerequisites:
      * (wizard_contributors) - consumer
 
    * Note: to import the scripts folder and create scripts contents: 
-     * Go to http://${alf-tomcat-server}:${alf-tomcat-port}/alfresco 
-     * Navigate to Company Home on the left hand side 
-     * Inside Company Home/Wizard, click on 'more actions' and 'import' AWScripts.acp
-     * Location of AWScripts.acp: (HPI Trunk)\setup-aw\alfresco\4.2\scripts\AWScripts.acp
+     * Alfresco 4.x: Go to http://${alf-tomcat-server}:${alf-tomcat-port}/alfresco
+       - Navigate to Company Home on the left hand side 
+       - Inside Company Home/Wizard, click on 'more actions' and 'import' AWScripts.acp
+     * Alfresco 5.x: Ensure the `share-import-export` add-on is installed
+       - Go to Admin Tools -> Import
+       - Import the `AWScripts.acp` to the `Company Home/Wizard` folder
+     * Location of AWScripts.acp: (HPI Trunk)\setup-aw\alfresco\4.2 (or 5.0)\scripts\AWScripts.acp
      * If you are running Alfresco 5.0+, Alfresco Explorer no longer exists
         * Go to https://addons.alfresco.com/addons/importexport-acpzip-share and grab the share-import-export-0.1-JAR-alfresco-4.zip (will work with 5, even though it is noted for Aflresco 4)
         * Dump the share-import-export-v0.1.jar into tomcat/shared/lib
