@@ -1,4 +1,4 @@
-The open source offering of the Active Wizard product is a combination of multiple TSG products, all of which are required for the Active Wizard to be fully functional. These products include: HPI, OpenContent, Active Wizard Admin, and OpenAnnotate (optional but recommended for PDF annotation purposes).  The installation process differs between the two supported ECM platforms, so this guide includes sections to handle the differences in deployment for Alfresco and Documentum.  Note that there are repository agnostic steps after the repository specific steps.
+The Active Wizard product is a combination of multiple TSG products, all of which are required for the Active Wizard to be fully functional. These products include: HPI, OpenContent, Active Wizard Admin, and OpenAnnotate (optional but recommended for PDF annotation purposes).  The installation process differs between the supported ECM platforms, so this guide includes sections to handle the differences in deployment for Alfresco and Documentum.  Note that there are repository agnostic steps after the repository specific steps.
 
 The Active Wizard Document Compliance solution is not offered as a part of the Active Wizard's open source offering. [Contact us](http://www.tsgrp.com/about/contact.jsp) for more details.
 
@@ -64,13 +64,14 @@ Alfresco Prerequisites:
 - Ensure Alfresco Tomcat is shut down.
 
 ### AMP Installation ###
-1. Retrieve Wizard-compatible OpenContent AMP (TODO: link to be provided in future on Open Source offerings page) or build AMP using the wizardAlfresco TSG product. For more information on building OpenContent see [here](https://github.com/tsgrp/OpenContent/wiki/Building-OpenContent-as-an-Alfresco-Subsystem).
-1. Follow OpenContent AMP installation instructions (TODO: add OpenContent Wizard AMP to the Wizard Downloads in the Open Source downloads section). For more information on installing OpenContent see [here](https://github.com/tsgrp/OpenContent/wiki/Installation-guide).
+1. Retrieve Wizard-compatible OpenContent AMP or build AMP using OC project that pulls in the necessary modules for HPI, Active Wizard and Alfresco. For more information on building OpenContent see [here](https://github.com/tsgrp/OpenContent/wiki/Building-OpenContent-as-an-Alfresco-Subsystem).
+1. Follow OpenContent AMP installation instructions. For more information on installing OpenContent see [here](https://github.com/tsgrp/OpenContent/wiki/Installation-guide).
 1. Start Alfresco, verify that the Alfresco Explorer web application can be logged into
 
 ### Repository Setup ###
-1. Run the wizardSetup webscript. This script will create necessary folders and groups for the Wizard. Note - the AW Getting Started.ACP should handle this for OS downloads.  Steps:
-  1. Navigate to `http://${alf-tomcat-server}:${alf-tomcat-port}/alfresco/service/wizard/awSetup` in a browser (NOTE: in Alfresco 5, the address is: `http://${alf-tomcat-server}:${alf-tomcat-port}/alfresco/s/wizard/awSetup`)
+1. Run the wizardSetup webscript. This script will create necessary folders and groups for the Wizard. Steps:
+  1. Navigate to `http://${alf-tomcat-server}:${alf-tomcat-port}/alfresco/s/wizard/awSetup` in a browser 
+    - (NOTE: in Alfresco 5, the address is: `http://${alf-tomcat-server}:${alf-tomcat-port}/alfresco/service/wizard/awSetup`)
   1. Supply superuser credentials when asked for login information.
 1. Verify that the following groups have been created:
   * wizard_administrators
