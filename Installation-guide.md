@@ -71,7 +71,7 @@ Alfresco Prerequisites:
 ### Repository Setup ###
 1. Run the wizardSetup webscript. This script will create necessary folders and groups for the Wizard. Steps:
   1. Navigate to `http://${alf-tomcat-server}:${alf-tomcat-port}/alfresco/s/wizard/awSetup` in a browser 
-    - (NOTE: in Alfresco 5, the address is: `http://${alf-tomcat-server}:${alf-tomcat-port}/alfresco/service/wizard/awSetup`)
+    - (NOTE: in Alfresco 4.x, the address is: `http://${alf-tomcat-server}:${alf-tomcat-port}/alfresco/service/wizard/awSetup`)
   1. Supply superuser credentials when asked for login information.
 1. Verify that the following groups have been created:
   * wizard_administrators
