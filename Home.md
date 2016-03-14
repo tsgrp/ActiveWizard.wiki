@@ -11,6 +11,8 @@ Welcome to the ActiveWizard wiki!
 
 [[Leading Actions]]
 
+[[Query Types]]
+
 ## Developer Documentation
 [README before starting development] (https://github.com/tsgrp/OpenContent/wiki/TSG-Development-Practices)
 
