@@ -12,7 +12,7 @@ When adding a passthrough query for Documentum, ensure that at least one column 
 select user_name, user_login_name from dm_user where user_name not like `dm%';
 ```
 
-Adding a query variable is simple.  Type the name of the variable you would like and click [Insert Variable].  This will add the variable token to the passthrough query textarea.  Position this variable appropriately in the textarea.  For example, let's say we want to narrow down users by group.  We type `groupName` into the query variable textbox and click [Insert Variable].  We can then create a query as follows:
+Adding a query variable is simple.  Type the name of the variable you would like and click [Insert Variable].  This will add the variable token, formatted as `${variableName}`, to the passthrough query textarea.  Position this variable appropriately in the textarea.  For example, let's say we want to narrow down users by group.  We type `groupName` into the query variable textbox and click [Insert Variable].  We can then create a query as follows:
 
 ```sql
 select user_name, user_login_name from dm_user where user_name not like `dm%' and user_name in (select i_all_users_names from dm_group where group_name = '${groupName}');
@@ -22,6 +22,8 @@ select user_name, user_login_name from dm_user where user_name not like `dm%' an
 Rather than using a passthrough query, it's possible to write Java code in OpenContent to execute a query.  OpenContent queries all have a Parameters textbox that allows the administrator to pass information to the OC query code.  This parameter value can either be simple text typed into the admin or a query variable that is resolved at runtime before the query is executed.
 
 Note - as of HPI 2.5, OC queries can either generate answers, or execute special functionality to return data to the front end form.
+
+Query variables can be used in the parameters textbox, similar to passthrough queries above.  Again, all parameters are formatted as: `${paramName}`.
 
 ### Provided OC Queries
 A number of queries are available out of the box:
