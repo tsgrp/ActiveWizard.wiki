@@ -31,7 +31,7 @@ A number of queries are available out of the box:
 Query Name | Query Type | Description | Parameter Values
 --- | --- | --- | ---
 Users In Groups | Generate Answers | Retrieves the list of users in one or more groups | The group or group names (comma separated)
-Users In Groups without Current User | Generate Answers | Same as Users in Groups, but removes the currently logged in user from the results | Same as Users In Groups
+Users In Groups minus Current User | Generate Answers | Same as Users in Groups, but removes the currently logged in user from the results | Same as Users In Groups
 Current User | Generate Answers | Retrieves the Currently logged in User | N/A
 User Details from User ID | Generate Answers | Retrieves a user based on the given user ID | The user ID
 Get PDF Page Count | Return Data | Return the number of pages for the given object ID.  | The Object ID.  This object must have a PDF rendition
