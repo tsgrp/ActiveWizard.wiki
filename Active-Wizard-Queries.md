@@ -63,6 +63,7 @@ Now, include the bean in the following list:
 			<ref bean="currentUser" />
 			<ref bean="userDetailsFromUserID" />
 			<ref bean="getPageCount" />
+			<ref bean="externalLink" />
 		</list>
 	</property>
 </bean>
