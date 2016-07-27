@@ -94,7 +94,7 @@ Alfresco Prerequisites:
      * (do not inherit permissions)
      * (wizard_administrators) - coordinator
      * (wizard_contributors) - consumer
-   * scripts (see note below - a separate ACP creates this folder)
+   * scripts
      * (do not inherit permissions)
      * (no permissions)
    * wizard
@@ -107,16 +107,9 @@ Alfresco Prerequisites:
      * (wizard_contributors) - consumer
 
    * Note: to import the scripts folder and create scripts contents: 
-     * Alfresco 4.x: Go to http://${alf-tomcat-server}:${alf-tomcat-port}/alfresco
-       - Navigate to Company Home on the left hand side 
-       - Inside Company Home/Wizard, click on 'more actions' and 'import' AWScripts.acp
-     * Alfresco 5.x: Ensure the `share-import-export` add-on is installed
-       - Go to https://addons.alfresco.com/addons/importexport-acpzip-share and grab the share-import-export-0.1-JAR-alfresco-4.zip (will work with 5, even though it is noted for Aflresco 4)
-         - Dump the share-import-export-v0.1.jar into tomcat/shared/lib
-         - Restart Alfresco and navigate to Admin Tools --> Import in Share
-         - Import the `AWScripts.acp` to the `Company Home/Wizard` folder
-     * Location of AWScripts.acp: (HPI Trunk)\setup-aw\alfresco\4.2 (or 5.0)\scripts\AWScripts.acp
-     * After importing the AWScripts.acp, the scripts folder and makeDocsEffective.js file are created
+     * Login to share As Administrator and navigate to `Wizard/scripts`
+     * Add the scripts for the appropriate version of alfresco to this folder
+       * Scripts can be found in SVN under: `(HPI Trunk)\setup-aw\alfresco\{version}`
 
 ## AW Admin Install ##
 
