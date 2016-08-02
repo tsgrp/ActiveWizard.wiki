@@ -16,12 +16,6 @@ No matter what the backend repository is, to get this to work, you must set the 
 ## Alfresco
 1. Connect to Alfresco via a JMX console such as jConsole.exe
   - See [here](https://github.com/tsgrp/OpenContent/wiki/Installation-guide#ensure-alfresco-is-accessible-via-jmx) for links to Alfresco documentation for connecting via JMX.
-  - Basics:
-    - connect to a remote JVM (note - I seem to remember some folks saying that on Linux, it's a local process)
-    - URL: `service:jmx:rmi:///jndi/rmi://localhost:50500/alfresco/jmxrmi`
-    - Username: `controlRole`
-    - Password: `change_asap` (or whatever you changed it to)
-  - Click 'unsecure' if prompted
 1. Under the MBeans tab, navigate to: 
   * For Effectivity: `Alfresco / Schedule / triggerGroup / MonitoredCronTrigger / triggerMakeDocsEffective / Operations / executeNow`
   * For Obsolete: `Alfresco / Schedule / triggerGroup / MonitoredCronTrigger / triggerMakeDocsObsolete / Operations / executeNow`
