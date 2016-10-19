@@ -62,5 +62,5 @@ Use the following steps to build the Active Wizard admin:
   - Typical build: `ant buildAll,deploy` - build AW Admin and deploy to this machine
   - Other builds:
     - `ant buildAll,deploy -Doverlay=ALFRESCO` - apply an overlay using the -Doverlay switch
-    - `ant buildAll,war` - build a Wizard.war file rather than deploying
+    - `ant buildAll,war` - build a Wizard.war file rather than deploying (If you are using this command, you might want to override the `build-extra` property on your build-comp-${computer-name}.properties file to specify the location where the war would be added)
     - `ant buildAll,deploy -DDEV=t` - The DEV=t switch tells the build to *not* clean the build dir prior to building.  This should only be used for development purposes.
