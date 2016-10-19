@@ -41,11 +41,11 @@ To setup the source for building:
 1. Create or modify your build-comp-${computer-name}.properties file
   - See `build-comp-CALLISTO.properties` as an example
   - Important properties to override:
-    - `OC_BASE_URL` and `OC_REST_URL` - these are needed if your OC WAR is not deployed to the same tomcat as AW admin.  This is likely the case if your running on Alfresco.  `OC_BASE_URL` is no longer needed now that OC no longer uses SOAP services.  `OC_REST_URL` is the REST service root URL.
-    - `tomcat.home` - your Tomcat home _on the build machine_.  If you're not deploying to Tomcat, then this should be your application server root folder.  This is needed so the compiler can pull in the appropriate jars for a build.  **This is NOT the home of the eventual deployment location**.  For that, see `webapp.home`.
-    - `webapp.home` - the location on the machine where the WizardAdmin webapp folder will be located.  Typically, this is `${tomcat.home}/webapps/WizardAdmin`, which is the default value.  If you're building and deploying to the same machine, you don't need to override this property.
+    - `OC_REST_URL` - defaults to `/OpenContent/rest`, the REST service root URL.  You must override this if your OC WAR is not deployed to the same tomcat as AW admin.  This is likely the case if your running on Alfresco.  If you're deploying WizardAdmin and OpenContent to the same application server, you do not need to override this property.
+    - `tomcat.home` - your Tomcat home _on the build machine_.  This is needed so the compiler can pull in the appropriate jars for a build.  **This is NOT the home of the eventual deployment location**.  For that, see `webapp.home`.  If you're not deploying to Tomcat, then this should be your application server root folder, and you'll probably need to tweak other properties as well to get the build to pick up the correct jars.
+    - `webapp.home` - the location on the machine where the WizardAdmin webapp folder will be located.  Typically, this is `${tomcat.home}/webapps/WizardAdmin`, which is the default value.  If you're building and deploying to the same machine using Tomcat, you don't need to override this property.
     - `DOCBASE` - for Documentum environments, this is the docbase that AW Admin will try to connect to.  The default is set to TSG's internal default AW docbase, currently `hpi_dev_71`.
-1. Create or modify a buld-over-${overlay-name}.properties file
+1. Create or modify a buld-over-${overlay-name}.properties file (Optional).
   - This is typically for overriding any non-build related properties or environment specific properties
   - Common properties to override:
     - `webapp.home` - make sure that the webapp.home is the location where the WizardAdmin folder will be located on the target environment
@@ -57,9 +57,10 @@ To setup the source for building:
 
 Use the following steps to build the Active Wizard admin:
 
+1. Open a command prompt to your AW source directory.
 1.  Build using Ant:
-  - Typical build: `ant buildAll,deploy`
+  - Typical build: `ant buildAll,deploy` - build AW Admin and deploy to this machine
   - Other builds:
     - `ant buildAll,deploy -Doverlay=ALFRESCO` - apply an overlay using the -Doverlay switch
     - `ant buildAll,war` - build a Wizard.war file rather than deploying
-    - `ant buildAll,deploy -DDEV=t` - The DEV=t switch tells the build to *not* clean the build dir prior to building.  This should only be used for development purposes
+    - `ant buildAll,deploy -DDEV=t` - The DEV=t switch tells the build to *not* clean the build dir prior to building.  This should only be used for development purposes.
