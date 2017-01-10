@@ -12,6 +12,5 @@ The classpath location for templates depends on your back end ECM system:
 
 ECM System | Template Classpath Location
 --- | ---
-Documentum or Hbase | `${oc.deploy}/WEB-INF/classes`
 Alfresco | `${alfresco.webapp}/WEB-INF/classes/alfresco/module/com.tsgrp.opencontent/templates/`
-
+Documentum or Hbase | `${oc.deploy}/WEB-INF/classes`
