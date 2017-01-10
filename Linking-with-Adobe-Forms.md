@@ -7,9 +7,11 @@ It's important to make sure that the fields on both forms match, based on the in
 **TODO - Graham edits here after updates**
 Checkboxes in Adobe Forms work a bit differently.  Each individual checkbox is essentially its own "field", and it's assumed that a value of "Yes" for that field will make it checked on the final form.  So, when configuring Wizard forms, if you want to use checkboxes, the _answer value_ on the PSI needs to match the _checkbox field_ on the Adobe Form.
 
-### Template Location
+### Template Classpath Location
+The classpath location for templates depends on your back end ECM system:
 
-OpenContent on Documentum or Hbase - `${oc.deploy}/WEB-INF/classes`
-
-OpenContent on Alfresco - `${alfresco.webapp}/WEB-INF/classes/alfresco/module/com.tsgrp.opencontent/templates/`
+ECM System | Template Classpath Location
+--- | ---
+Documentum or Hbase | `${oc.deploy}/WEB-INF/classes`
+Alfresco | `${alfresco.webapp}/WEB-INF/classes/alfresco/module/com.tsgrp.opencontent/templates/`
 
