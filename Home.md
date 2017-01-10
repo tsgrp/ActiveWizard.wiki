@@ -13,6 +13,8 @@ Welcome to the ActiveWizard wiki!
 
 [[Active Wizard Queries]]
 
+[[Adobe Form Integration]]
+
 ## Developer Documentation
 [README before starting development] (https://github.com/tsgrp/OpenContent/wiki/TSG-Development-Practices)
 
