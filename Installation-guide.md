@@ -111,19 +111,6 @@ Alfresco Prerequisites:
      * Add the scripts for the appropriate version of alfresco to this folder
        * Scripts can be found in SVN under: `(HPI Trunk)\setup-aw\alfresco\{version}`
 
-### Adobe Forms Integration ###
-If you are planning to use the Adobe Forms integration with Active Wizard on Alfresco, you must execute the steps below.  This is needed because Alfresco's version of the Bouncycastle `bcprov*` jars are outdated and cannot be used for iText to fill out Adobe Forms.  Note this limitation is as of Alfresco 5.1.1.  **TODO - check to see versions in 5.1.2.**
-
-**TODO - add jar files here**
-1. Stop Alfresco
-1. Archive off and delete the following jar files from the Alfresco webapp and the `alfresco.war` file
-  - Jar file 1
-  - Jar file 2?
-1. Replace the above jar files with the following in the same location
-  - Jar file 1
-  - Jar file 2?
-1. Restart alfresco 
-
 ## AW Admin Install ##
 
 1. Deploy the Active Wizard Admin web application
