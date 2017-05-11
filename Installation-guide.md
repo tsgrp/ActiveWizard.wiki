@@ -156,6 +156,7 @@ OC_REST_URL=http://myserver:8080/OpenContent/rest
 ## Create Form Templates ##
 In order to create forms in HPI, one or more Form Templates must exist in the system.  You can either create form templates from scratch in the WizardAdmin application, or if you have an archive file (.psa), you can use the Page Set Archiver (PSA) tool to deploy them.  Steps if using the PSA tool:
  
+1. Go to ${HPI home}/HPI\setup-aw\page-set-archiver and run gradle dist. Update properties file to ensure they match your configuration.
 1. Go to ${HPI home}/HPI\setup-aw\page-set-archiver\dist and extract page-set-archiver-5.0.zip in a local folder (not inside HPI).
   1. Open psa.properties and modify/make sure oc.rest.root=http://localhost:8080/alfresco/OpenContent
   1. Move the file "Simple CR.psa" from setup-aw\sample-page-sets\alfresco to your local page-set-archiver folder
