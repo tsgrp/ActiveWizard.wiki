@@ -7,7 +7,7 @@ Welcome to the ActiveWizard wiki!
 
 [[Active Wizard Upgrade Information]]
 
-[[Moving Forms Between Environments]]
+[[Moving Form Templates Between Environments]]
 
 [[Active Wizard Issue and Enhancement Management]]
 
