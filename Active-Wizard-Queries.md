@@ -38,7 +38,7 @@ User Display Name from User ID | Generate Answers | Retrieves a user display nam
 User Email from User ID | Generate Answers | Retrieves a user's email based on the given user ID | The user ID
 Get PDF Page Count | Return Data | Return the number of pages for the given object ID.  | The Object ID.  This object must have a PDF rendition
 External Link | Return Data | Return a URL that can be used on the front end to display a link or button to the user | The URL with tokens to format.  Beyond query variables, the bean also supports special tokens that are resolved server side.  See below
-HPI Picklist | Generate Answers | Generates answers by referencing the specified HPI picklist | The HPI application ID and the picklist ID formatted as: `${appId}|${picklistId}`
+HPI Picklist | Generate Answers | Generates answers by referencing the specified HPI picklist | The HPI application ID and the picklist ID formatted as: `${appId}\|${picklistId}`.  More information below.
 
 #### Special Parameter Tokens
 Some query beans support special tokens that work like query variables, but are provided by the bean implementation rather than form data.
@@ -47,7 +47,7 @@ Some query beans support special tokens that work like query variables, but are 
 * `#{ticket}` - Resolves to the logged in user's OC ticket
 * `#{userId}` - Resolves to the logged in user's ID
 
-### HPI Picklists
+#### HPI Picklists
 It is possible to set up an Active Wizard query to use an HPI picklist.  When choosing the HPI Picklist web service type, it is recommended to set up the URL like this:
 
 ```
