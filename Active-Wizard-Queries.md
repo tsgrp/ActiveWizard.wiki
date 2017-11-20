@@ -44,6 +44,18 @@ Some query beans support special tokens that work like query variables, but are 
 * `#{ticket}` - Resolves to the logged in user's OC ticket
 * `#{userId}` - Resolves to the logged in user's ID
 
+### HPI Picklists
+It is possible to set up an Active Wizard query to use an HPI picklist.  When choosing the HPI Picklist web service type, it is recommended to set up the URL like this:
+
+```
+  ${hpiAppId}|${picklistName}`
+```
+
+It's also possible to hardcode the app ID like this: `default|${picklistName}`.  Not that you can also make the URL with just `${picklistName}`.  OC will assume the `default` application ID.
+
+Note that it is not recommended to hardcode the picklist name.  It's more flexible to let the question configuration specify the picklist ID.
+
+As of this writing (Nov 2017), cascading one HPI picklist to another from ActiveForm is not supported.
 
 ### Creating a new OC Query
 If you would like to create a new OC query, write a java class that implements `com.tsgrp.opencontent.wizard.core.query.IWizardQuery`.  Then, register the bean in `wizard-bean-config.xml`, assuming this is a core OC query. For example:
