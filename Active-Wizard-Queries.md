@@ -34,8 +34,11 @@ Users In Groups | Generate Answers | Retrieves the list of users in one or more 
 Users In Groups minus Current User | Generate Answers | Same as Users in Groups, but removes the currently logged in user from the results | Same as Users In Groups
 Current User | Generate Answers | Retrieves the Currently logged in User | N/A
 User Details from User ID | Generate Answers | Retrieves a user based on the given user ID | The user ID
+User Display Name from User ID | Generate Answers | Retrieves a user display name based on the given user ID | The user ID
+User Email from User ID | Generate Answers | Retrieves a user's email based on the given user ID | The user ID
 Get PDF Page Count | Return Data | Return the number of pages for the given object ID.  | The Object ID.  This object must have a PDF rendition
 External Link | Return Data | Return a URL that can be used on the front end to display a link or button to the user | The URL with tokens to format.  Beyond query variables, the bean also supports special tokens that are resolved server side.  See below
+HPI Picklist | Generate Answers | Generates answers by referencing the specified HPI picklist | The HPI application ID and the picklist ID formatted as: `${appId}|${picklistId}`
 
 #### Special Parameter Tokens
 Some query beans support special tokens that work like query variables, but are provided by the bean implementation rather than form data.
