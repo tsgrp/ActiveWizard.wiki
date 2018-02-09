@@ -20,7 +20,7 @@ See the following pages for more instructions on how to build OpenContent:
 Use the `wizard-alfresco` and `wizard-dctm` HPI projects as examples on how to build HPI for Active Wizard.
 
 For more information on how to build HPI, see
-- https://github.com/tsgrp/hpi/wiki/Building-and-deploying-hpi-2.x 
+- https://github.com/tsgrp/HPI/wiki/Building-And-Deploying-HPI-2.x-From-Source
 
 Note that for client installations, HPI is almost always built and deployed as a WAR file.
 
