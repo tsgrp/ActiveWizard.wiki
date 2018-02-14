@@ -17,6 +17,8 @@ Welcome to the ActiveWizard wiki!
 
 [[Adobe Form Integration]]
 
+[[Launch Forms in Streamline Mode]]
+
 ## Developer Documentation
 [README before starting development] (https://github.com/tsgrp/OpenContent/wiki/TSG-Development-Practices)
 
