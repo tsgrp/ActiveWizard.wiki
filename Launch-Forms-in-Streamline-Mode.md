@@ -1,7 +1,7 @@
 Some clients want to be able to launch directly into the form and show a confirmation page upon form completion.  This page describes how to set this up.
 
-## HPI Admin Config
-First, go into the HPI admin in the `Workflow -> Active Wizard Forms` section.  Follow these steps:
+## OCMS Admin Config
+First, go into the OCMS admin in the `Workflow -> Active Wizard Forms` section.  Follow these steps:
 
 - Add your form template to the list of forms configured
 - Set an action to perform upon completion if desired.  Setting this to start the approval route is common.
