@@ -45,7 +45,7 @@ To setup the source for building:
     - `tomcat.home` - your Tomcat home _on the build machine_.  This is needed so the compiler can pull in the appropriate jars for a build.  **This is NOT the home of the eventual deployment location**.  For that, see `webapp.home`.  If you're not deploying to Tomcat, then this should be your application server root folder, and you'll probably need to tweak other properties as well to get the build to pick up the correct jars.
     - `webapp.home` - the location on the machine where the WizardAdmin webapp folder will be located.  Typically, this is `${tomcat.home}/webapps/WizardAdmin`, which is the default value.  If you're building and deploying to the same machine using Tomcat, you don't need to override this property.
     - `DOCBASE` - for Documentum environments, this is the docbase that AW Admin will try to connect to.  The default is set to TSG's internal default AW docbase, currently `hpi_dev_71`.
-1. Create or modify a buld-over-${overlay-name}.properties file (Optional).
+1. Create or modify a build-over-${overlay-name}.properties file (Optional).
   - This is typically for overriding any non-build related properties or environment specific properties
   - Common properties to override:
     - `webapp.home` - make sure that the webapp.home is the location where the WizardAdmin folder will be located on the target environment
