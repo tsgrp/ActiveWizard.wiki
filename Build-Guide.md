@@ -36,7 +36,7 @@ Default properties are located in: `build.properties` and `build-filter.properti
 The `build-comp` should contain properties that are specific to the machine that is _building_. The `build-over` should contain overlay information.  In this way, you can build multiple environments on the same machine.
 
 ### Setting up the source to build
-To setup the source for building:
+To set up the source for building:
 
 1. Create or modify your build-comp-${computer-name}.properties file
   - See `build-comp-CALLISTO.properties` as an example
