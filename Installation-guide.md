@@ -114,7 +114,12 @@ Alfresco Prerequisites:
 ## OC Job Scheduling ##
 Alfresco and Documentum both have built-in job scheduling.  However, HBase does not, so a Cron must be set up to call the job endpoints in order to execute jobs properly.  
 
-### Scheduling Jobs for Linux
+This step is **required for HBase**, but is optional for Alfresco and Documentum.  If using these jobs for Alfresco or Documentum, be sure to turn off the repository specific jobs.  This can be done by:
+
+* Documentum - disable the active wizard `dm_job` objects
+* Alfresco - disable the jobs from the `scheduled-action-services-context.xml` configuration file
+
+### Scheduling Jobs for Linux ###
 1. Example jobs are found in SVN under: `\setup-aw\universal\aw-jobs`
 1. Copy the 3 .sh script files to your linux machine
 1. Update the crontab file to execute the each .sh file every X minutes/hours 
