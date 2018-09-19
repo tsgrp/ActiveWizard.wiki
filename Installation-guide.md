@@ -111,6 +111,15 @@ Alfresco Prerequisites:
      * Add the scripts for the appropriate version of alfresco to this folder
        * Scripts can be found in SVN under: `(HPI Trunk)\setup-aw\alfresco\{version}`
 
+## OC Job Scheduling ##
+Alfresco and Documentum both have built-in job scheduling.  However, HBase does not, so a Cron must be set up to call the job endpoints in order to execute jobs properly.  
+
+### Scheduling Jobs for Linux
+1. Example jobs are found in SVN under: `\setup-aw\universal\aw-jobs`
+1. Copy the 3 .sh script files to your linux machine
+1. Update the crontab file to execute the each .sh file every X minutes/hours 
+1. Sample cron: `0 * * * 0-6 /opt/applications/cron/makeDocsEffective.sh`
+
 ## AW Admin Install ##
 
 1. Deploy the Active Wizard Admin web application
@@ -191,11 +200,3 @@ In order to create forms in HPI, one or more Form Templates must exist in the sy
 1. Click the **Logout** link the upper right corner of the screen
 
 Once the above process is complete, wizard contributor users should be able to create form instances in HPI using the Create Wizard Form action.
-
-## OC Job Scheduling ##
-Setting up these jobs is Required for HBase Implementations...
-### Scheduling Linux
-1. Go to ${HPI home}/HPI\setup-aw\universal\aw-jobs
-1. Copy the 3 .sh script files to your linux machine
-1. Update the crontab file to execute the each .sh file every X minutes/hours 
-1. Sample cron: `0 * * * 0-6 /opt/applications/cron/makeDocsEffective.sh`
