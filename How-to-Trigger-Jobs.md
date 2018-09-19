@@ -34,4 +34,6 @@ For each of the three jobs (Make Docs Effective, Make Docs Obsolete and Trigger 
 1. Watch the JMS log.  You should see output of the make docs effective method.
 
 ## Generic Scheduling Linux
-1. Create a cron file which will be execute
+1. Create a cron file which will be executed
+1. Have the cron file make a curl request to the OCMS endpoint
+1. Update the crontab file to execute the cron file every X minutes/hours
