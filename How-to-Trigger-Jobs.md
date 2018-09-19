@@ -13,6 +13,11 @@ Note that the processes described on this page also apply to other jobs:
 ## Generic
 No matter what the backend repository is, to get this to work, you must set the Effective Date or Obsolete Date  to today's date.
 
+For each of the three jobs (Make Docs Effective, Make Docs Obsolete and Trigger Periodic Review) there are endpoints that exist in OCMS. All a user needs to do is hit the endpoint and it will trigger the job. See below for the endpoints (all are POST):
+1. Make Docs Effective - http://localhost:8080/OpenContent/rest/aw-job/makeDocsEffective
+1. Make Docs Obsolete - http://localhost:8080/OpenContent/rest/aw-job/makeDocsObsolete
+1. Trigger Periodic Review - http://localhost:8080/OpenContent/rest/aw-job/startPeriodicReviewWorkflow
+
 ## Alfresco
 1. Connect to Alfresco via a JMX console such as jConsole.exe
   - See [here](https://github.com/tsgrp/OpenContent/wiki/Installation-guide#ensure-alfresco-is-accessible-via-jmx) for links to Alfresco documentation for connecting via JMX.
@@ -27,3 +32,6 @@ No matter what the backend repository is, to get this to work, you must set the 
 1. Navigate to `Administration / Job Management / Jobs`
 1. Locate the `tsg_promote_effective` job.  Right click it and select 'run'.
 1. Watch the JMS log.  You should see output of the make docs effective method.
+
+## Generic Scheduling Linux
+1. Create a cron file which will be execute
