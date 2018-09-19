@@ -191,3 +191,11 @@ In order to create forms in HPI, one or more Form Templates must exist in the sy
 1. Click the **Logout** link the upper right corner of the screen
 
 Once the above process is complete, wizard contributor users should be able to create form instances in HPI using the Create Wizard Form action.
+
+## OC Job Scheduling ##
+Setting up these jobs is Required for HBase Implementations...
+### Scheduling Linux
+1. Go to ${HPI home}/HPI\setup-aw\universal\aw-jobs
+1. Copy the 3 .sh script files to your linux machine
+1. Update the crontab file to execute the each .sh file every X minutes/hours 
+1. Sample cron: `0 * * * 0-6 /opt/applications/cron/makeDocsEffective.sh`
