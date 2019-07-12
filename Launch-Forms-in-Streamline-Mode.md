@@ -10,7 +10,7 @@ First, go into the OCMS admin in the `Workflow -> Active Wizard Forms` section. 
 ## Launch a form in Streamline Mode
 Forms can be launched in streamline mode by formatting the URL as:
 
-`<server>/hpi/activeform/<form-name>/streamline/new`
+`<server>/ocms/activeform/<form-name>/streamline/new`
 
 For example:
-`http://edge1.tsgrp.com/hpi/activeform/Simple Workflow CR/streamline/new`
+`http://edge1.tsgrp.com/ocms/activeform/Simple Workflow CR/streamline/new`
