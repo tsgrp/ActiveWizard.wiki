@@ -1,1 +1,1 @@
-**Active Wizard &nbsp;&nbsp; &copy; 2014 Technology Services Group**
+**Active Wizard &nbsp;&nbsp; &copy; Technology Services Group**
