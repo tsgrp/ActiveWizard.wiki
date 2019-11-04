@@ -39,8 +39,6 @@ In order for ACL application to work properly when Forms and Controlled Document
 
 Note, if this setting is changed, the docbase must be restarted prior to using Active Wizard.
 
-If any other setting is required for your repository, the various ACLs used by Active Wizard will likely need modifications to allow lifecycle actions to run properly.
-
 ### Users and Groups ###
 Add users and / or groups to the following:
 
