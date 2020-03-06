@@ -1,4 +1,4 @@
-The Active Wizard product is a combination of multiple TSG products, all of which are required for the Active Wizard to be fully functional. These products include: HPI, OpenContent, Active Wizard Admin, and OpenAnnotate (optional but recommended for PDF annotation purposes).  The installation process differs between the supported ECM platforms, so this guide includes sections to handle the differences in deployment for Alfresco and Documentum.  Note that there are repository agnostic steps after the repository specific steps.
+The Active Wizard product is a combination of multiple TSG products, all of which are required for the Active Wizard to be fully functional. These products include: OCMS, OpenContent, Active Wizard Admin, and OpenAnnotate (optional but recommended for PDF annotation purposes).  The installation process differs between the supported ECM platforms, so this guide includes sections to handle the differences in deployment for Alfresco and Documentum.  Note that there are repository agnostic steps after the repository specific steps.
 
 The Active Wizard Document Compliance solution is not offered as a part of the Active Wizard's open source offering. [Contact us](http://www.tsgrp.com/about/contact.jsp) for more details.
 
@@ -48,7 +48,7 @@ Add users and / or groups to the following:
   * Note, as of 4/2015, all wizard_doc_editors also need to be wizard_contributors.  [See here for more information.](https://github.com/tsgrp/ActiveWizard/issues/50)
 
 ### Audit Trail Indexing ###
-The View Audit History action in HPI can be very slow depending on the size of the audit table.  To speed up the action, add an index to the `chronicle_id` field in the `dm_audittrail` table:
+The View Audit History action in OCMS can be very slow depending on the size of the audit table.  To speed up the action, add an index to the `chronicle_id` field in the `dm_audittrail` table:
 
 ```SQL
 EXECUTE make_index WITH type_name='dm_audittrail', attribute='chronicle_id'
@@ -62,7 +62,7 @@ Alfresco Prerequisites:
 - Ensure Alfresco Tomcat is shut down.
 
 ### AMP Installation ###
-1. Retrieve Wizard-compatible OpenContent AMP or build AMP using OC project that pulls in the necessary modules for HPI, Active Wizard and Alfresco. For more information on building OpenContent see [here](https://github.com/tsgrp/OpenContent/wiki/Building-OpenContent-as-an-Alfresco-Subsystem).
+1. Retrieve Wizard-compatible OpenContent AMP or build AMP using OC project that pulls in the necessary modules for OCMS, Active Wizard and Alfresco. For more information on building OpenContent see [here](https://github.com/tsgrp/OpenContent/wiki/Building-OpenContent-as-an-Alfresco-Subsystem).
 1. Follow OpenContent AMP installation instructions. For more information on installing OpenContent see [here](https://github.com/tsgrp/OpenContent/wiki/Installation-guide).
 1. Start Alfresco, verify that the Alfresco Explorer web application can be logged into
 
@@ -107,7 +107,7 @@ Alfresco Prerequisites:
    * Note: to import the scripts folder and create scripts contents: 
      * Login to share As Administrator and navigate to `Wizard/scripts`
      * Add the scripts for the appropriate version of alfresco to this folder
-       * Scripts can be found in SVN under: `(HPI Trunk)\setup-aw\alfresco\{version}`
+       * Scripts can be found in SVN under: `(OCMS Trunk)\setup-aw\alfresco\{version}`
 
 ## OC Job Scheduling ##
 Alfresco and Documentum both have built-in job scheduling.  However, HBase does not, so a Cron must be set up to call the job endpoints in order to execute jobs properly.  
@@ -166,10 +166,10 @@ OC_REST_URL=http://myserver:8080/OpenContent/rest
 ```
 
 ## Create Form Templates ##
-In order to create forms in HPI, one or more Form Templates must exist in the system.  You can either create form templates from scratch in the WizardAdmin application, or if you have an archive file (.psa), you can use the Page Set Archiver (PSA) tool to deploy them.  Steps if using the PSA tool:
+In order to create forms in OCMS, one or more Form Templates must exist in the system.  You can either create form templates from scratch in the WizardAdmin application, or if you have an archive file (.psa), you can use the Page Set Archiver (PSA) tool to deploy them.  Steps if using the PSA tool:
  
-1. Go to ${HPI home}/HPI\setup-aw\page-set-archiver and run gradle dist. Update properties file to ensure they match your configuration.
-1. Go to ${HPI home}/HPI\setup-aw\page-set-archiver\dist and extract page-set-archiver-5.0.zip in a local folder (not inside HPI).
+1. Go to ${OCMS home}\setup-aw\page-set-archiver and run gradle dist. Update properties file to ensure they match your configuration.
+1. Go to ${OCMS home}\setup-aw\page-set-archiver\dist and extract page-set-archiver-5.0.zip in a local folder (not inside OCMS).
   1. Open psa.properties and modify/make sure oc.rest.root=http://localhost:8080/alfresco/OpenContent
   1. Move the file "Simple CR.psa" from setup-aw\sample-page-sets\alfresco to your local page-set-archiver folder
   1. Open a command prompt from this folder
@@ -202,4 +202,4 @@ In order to create forms in HPI, one or more Form Templates must exist in the sy
   * Alfresco Note - because of Alfresco's "eventual consistency" issue, the published version may not appear until 30-60 seconds after the publish completes.
 1. Click the **Logout** link the upper right corner of the screen
 
-Once the above process is complete, wizard contributor users should be able to create form instances in HPI using the Create Wizard Form action.
+Once the above process is complete, wizard contributor users should be able to create form instances in OCMS using the Create Wizard Form action.
