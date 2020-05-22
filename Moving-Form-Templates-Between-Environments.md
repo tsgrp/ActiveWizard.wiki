@@ -23,7 +23,16 @@ Use this option to archive _all_ Page Set Definitions in the respository.  When 
 This option is the same as `archiveAll`, except that only active forms are archived.  Note - this option is experimental and may not perform correctly.
 
 ### upload
-Use this option to upload a single `.psa` file to the repository.  When using this option, the uploaded Page Set Definition in the `.psa` file must not already exist in the target repository.  If it does, the PSA tool will not allow the `.psa` file to upload.
+Use this option to upload a single `.psa` file to the repository.  When using this option, the uploaded Page Set Definition in the `.psa` file must not already exist in the target repository.  If it does, the PSA tool will not allow the `.psa` file to upload.  In this case, you can either:
+
+1. Delete the form template using the WizardAdmin application.
+1. Manually delete the following objects and folders (in this order):
+    - If the form template uses workflow rules, delete all of the form template's `<role-name>_Role.xml` in `/Wizard/workflow`
+    - If the form template uses workflow rules, delete the `<form-name>_Activities.xml` in `/Wizard/workflow`
+    - Delete the form template's admin folder contained here: `/Wizard/admin/<form-name>`
+    - Delete the form template's production folder contained here: `/Wizard/production/<form-name>`
+1. Utilize the PSA tool to upload the new form template.
+1. Publish and Activate the Form template.  This can be done through the WizardAdmin or PSA tool.
 
 ### uploadAll
 Use this option to upload all `.psa` files in a directory to the target repository.  Similar restrictions apply using this option as with `upload`.  Note - this option is experimental and may not perform correctly.
