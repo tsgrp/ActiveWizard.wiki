@@ -4,7 +4,6 @@ OpenContent decides to use an Adobe form template for the Active Wizard form tem
 
 It's important to make sure that the fields on both forms match, based on the input type.  For text inputs and single select dropdowns, the Adobe Form's field must match the PSI's question "short-label".  
 
-**TODO - Graham edits here after updates**
 Checkboxes in Adobe Forms work a bit differently.  Each individual checkbox is essentially its own "field", and it's assumed that a value of "Yes" for that field will make it checked on the final form.  So, when configuring Wizard forms, if you want to use checkboxes, the _answer value_ on the PSI needs to match the _checkbox field_ on the Adobe Form.
 
 ### Template Classpath Location
