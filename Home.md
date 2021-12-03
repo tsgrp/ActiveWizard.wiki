@@ -1,27 +1,27 @@
 Welcome to the ActiveWizard wiki!
 
 ## Documentation
-[[Installation Guide]]
+D [[Installation Guide]]
 
-[[Build Guide]]
+C-E [[Build Guide]]
 
-[[Active Wizard Upgrade Information]]
+C-E [[Active Wizard Upgrade Information]]
 
-[[Moving Form Templates Between Environments]]
+D [[Moving Form Templates Between Environments]]
 
-[[Active Wizard Issue and Enhancement Management]]
+x [[Active Wizard Issue and Enhancement Management]]
 
-[[Leading Actions]]
+D [[Leading Actions]]
 
-[[Active Wizard Queries]]
+D [[Active Wizard Queries]]
 
-[[Adobe Form Integration]]
+C-E [[Adobe Form Integration]]
 
-[[Launch Forms in Streamline Mode]]
+D [[Launch Forms in Streamline Mode]]
 
-[[Launch Forms with Pre-Populated Data]]
+D [[Launch Forms with Pre-Populated Data]]
 
 ## Developer Documentation
-[README before starting development] (https://github.com/tsgrp/OpenContent/wiki/TSG-Development-Practices)
+C-E [README before starting development] (https://github.com/tsgrp/OpenContent/wiki/TSG-Development-Practices)
 
-[[How to Trigger Jobs]]
+C-E [[How to Trigger Jobs]]
