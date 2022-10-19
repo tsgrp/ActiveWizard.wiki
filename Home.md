@@ -7,7 +7,7 @@ C-E [[Build Guide]]
 
 C-E [[Active Wizard Upgrade Information]]
 
-D [[Moving Form Templates Between Environments]] - TBD - how to handle this?  It should be customer facing, but we don't distribute the PSA tool.  See https://alfresco.atlassian.net/browse/SEP-492 and https://alfresco.atlassian.net/browse/SEP-493
+C-E [[Moving Form Templates Between Environments]] - TBD - how to handle this?  It should be customer facing, but we don't distribute the PSA tool.  See https://alfresco.atlassian.net/browse/SEP-492 and https://alfresco.atlassian.net/browse/SEP-493
 
 x [[Active Wizard Issue and Enhancement Management]]
 
