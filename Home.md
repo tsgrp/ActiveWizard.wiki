@@ -1,7 +1,7 @@
 Welcome to the ActiveWizard wiki!
 
 ## Documentation
-D [[Installation Guide]]
+ [[Installation Guide]]
 
 C-E [[Build Guide]]
 
